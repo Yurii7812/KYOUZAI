@@ -1,0 +1,77 @@
+{
+ "id": "example-learning-techniques",
+ "title": "例：効果の高い学習法（3項目）",
+ "version": "1",
+ "language": "ja",
+ "goal": "思い出す練習・間隔・交互の3つを、理由とともに説明し、使い分けられる",
+ "audience": "形式の確認用の小さな例",
+ "chapters": [{ "id": "C1", "title": "記憶に残す", "summary": "読み直しより、思い出す練習を間隔を空けて行う" }],
+ "items": [
+  {
+   "id": "T1", "title": "思い出す練習", "chapter": "C1", "level": "understand", "kind": "concept", "evidence": "empirical",
+   "objective": "思い出す練習が読み直しより記憶に残る理由を説明できる",
+   "sources": ["S1", "S2"],
+   "lesson": {
+    "pretest": [{ "q": "同じ時間を使うなら、読み直すのと、本を閉じて思い出すのと、1週間後に覚えているのはどちらか。", "a": "思い出す方。思い出す行為そのものが記憶を強める。" }],
+    "hook": "勉強時間の多くは読み直しに使われがちだが、研究はそれより効く使い方を示している。",
+    "blocks": [
+     { "type": "text", "md": "**思い出す練習**（検索練習）とは、答えを見ずに自分で思い出そうとすること。思い出すたびに、その記憶への道筋が強くなる。" },
+     { "type": "diagram", "kind": "flow", "direction": "LR", "title": "読み直しと思い出す練習", "text": "読み直す -> わかった気がする : 見覚え\n思い出す -> 記憶の道筋が強まる : 努力\n記憶の道筋が強まる -> *1週間後も残る*" },
+     { "type": "callout", "tone": "warn", "md": "「すらすら読める」ことは、思い出せることの証拠にはならない。" },
+     { "type": "source", "ids": ["S1", "S2"], "md": "練習テストは複数のメタ分析で有効とされる（実証）。" }
+    ],
+    "explain": ["なぜ、読み直すと「わかった気」になるのに、後で思い出せないことが多いのか。"],
+    "summary": "思い出す練習は、読み直しより長く残る。思い出せなかったときも、答えを確かめれば効果がある。",
+    "map": { "links": [{ "from": "T1", "to": "T2", "label": "間隔を空けると強まる" }], "blanks": 1 }
+   },
+   "cards": [
+    { "id": "T1-1", "type": "qa", "q": "思い出す練習が記憶を強めるのは、何をするときか。", "a": "答えを見ずに、自分で思い出そうとするとき。" },
+    { "id": "T1-2", "type": "mcq", "q": "1週間後の記憶に最も効く使い方は？", "choices": ["3回読み直す", "1回読んで2回思い出す", "重要な所に線を引く"], "answer": 1, "explain": "線引きと読み直しは有用性が低いと評価されている。" }
+   ]
+  },
+  {
+   "id": "T2", "title": "間隔を空ける", "chapter": "C1", "level": "understand", "kind": "concept", "evidence": "empirical",
+   "objective": "まとめて練習するより、間隔を空けて練習する方が残る理由を説明できる",
+   "requires": ["T1"], "sources": ["S1"],
+   "lesson": {
+    "pretest": [{ "q": "1日に3回復習するのと、3日に分けて1回ずつ復習するのでは、1か月後に覚えているのはどちらか。", "a": "3日に分けた方。" }],
+    "blocks": [
+     { "type": "text", "md": "少し忘れかけた頃に思い出すと、記憶はより長く保たれる。そのため、復習の間隔は少しずつ長くする。" },
+     { "type": "diagram", "kind": "steps", "title": "復習の間隔を伸ばす", "text": "学ぶ: 最初に覚える\n1日後: 1回目の復習\n4日後: 2回目\n2週間後: 3回目" }
+    ],
+    "explain": ["なぜ、少し忘れかけた頃の方が、復習の効果が大きいのか。"],
+    "summary": "間隔を空けた練習は、同じ回数でも長く残る。"
+   },
+   "cards": [
+    { "id": "T2-1", "type": "cloze", "text": "同じ回数の練習なら、{{間隔を空けた}}方が長く残る。" },
+    { "id": "T2-2", "type": "qa", "q": "復習の間隔は、回を重ねるごとにどうするか。", "a": "少しずつ長くする。" }
+   ]
+  },
+  {
+   "id": "T3", "title": "似たものを混ぜる", "chapter": "C1", "level": "apply", "kind": "method", "evidence": "empirical",
+   "objective": "交互学習が効く条件を述べ、自分の勉強に当てはめられる",
+   "requires": ["T2"], "sources": ["S3"],
+   "lesson": {
+    "pretest": [{ "q": "似た種類の問題は、種類ごとにまとめて解く方がよいか、混ぜて解く方がよいか。", "a": "混ぜる方がよいことが多い。特に、種類どうしが似ているとき。" }],
+    "blocks": [
+     { "type": "text", "md": "種類の違う問題を混ぜて練習すると、「これはどの種類か」を見分ける練習になる。" },
+     { "type": "compare", "title": "まとめる と 混ぜる", "columns": ["", "まとめる", "混ぜる"], "rows": [["練習中の手ごたえ", "よい", "悪い"], ["後のテスト", "やや低い", "高いことが多い"]] },
+     { "type": "diagram", "kind": "table", "title": "効果が大きい条件", "text": "条件 | 効果\n種類どうしが似ている | 大きい\n種類の中がばらつく | 大きい\n説明文の学習 | はっきりしない" },
+     { "type": "source", "ids": ["S3"], "md": "メタ分析の平均は中程度の効果。条件によってばらつく。" }
+    ],
+    "explain": ["練習中の手ごたえが悪いのに、なぜ後のテストでは良くなるのか。"],
+    "summary": "似たものを混ぜて練習すると、見分ける力が育つ。"
+   },
+   "cards": [
+    { "id": "T3-1", "type": "discriminate", "q": "英単語を、1日目に覚え、3日後と10日後にもう一度思い出した。これは主にどの技法か。", "choices": ["思い出す練習", "間隔を空ける", "似たものを混ぜる"], "answer": 1 },
+    { "id": "T3-2", "type": "qa", "q": "交互学習の効果が大きくなるのは、種類どうしがどんなときか。", "a": "種類どうしが似ているとき。" }
+   ]
+  }
+ ],
+ "relations": [{ "from": "T3", "to": "T1", "label": "見分ける思い出し方", "kind": "related" }],
+ "sources": [
+  { "id": "S1", "citation": "Dunlosky, J., et al. (2013). Improving students' learning with effective learning techniques. Psychological Science in the Public Interest, 14(1), 4–58.", "url": "https://doi.org/10.1177/1529100612453266", "access": "secondary", "note": "要旨と紹介記事で確認" },
+  { "id": "S2", "citation": "Adesope, O. O., Trevisan, D. A., & Sundararajan, N. (2017). Rethinking the use of tests. Review of Educational Research, 87(3), 659–701.", "url": "https://doi.org/10.3102/0034654316689306", "access": "abstract_only" },
+  { "id": "S3", "citation": "Brunmair, M., & Richter, T. (2019). Similarity matters. Psychological Bulletin, 145(11), 1029–1052.", "url": "https://doi.org/10.1037/bul0000209", "access": "abstract_only" }
+ ]
+}
