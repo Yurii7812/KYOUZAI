@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>__TITLE__</title>
+<meta name="claude:search" content="__SEARCH__">
 <style>
 :root{
   --bg:#f6f7fb;--panel:#fff;--ink:#1d2433;--sub:#5b6476;--line:#e3e7ef;
@@ -115,8 +116,41 @@ function load() {
   P.log = P.log || [];
 }
 function save() {
+  P.saved = new Date().toISOString();
   try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) { memoryOnly = true; }
+  cloud.push();
 }
+// 公開されたページでは、記録をアーティファクトのデータベースにも置く（別の端末と AI が読める）
+const cloud = {
+  db: null, uid: null, timer: null, busy: false, again: false, on: false,
+  async init() {
+    try {
+      if (!window.claude || !claude.use) return;
+      const db = await claude.use("db"); const user = await claude.use("user");
+      if (!db || !user) return;
+      this.uid = await user.id(); this.db = db;
+      const snap = await db.doc(`progress/${this.uid}`).get();
+      if (snap.exists && !(snap.metadata && snap.metadata.fromCache)) {
+        const r = snap.data();
+        if (r && r.course === COURSE.id && (!P.saved || (r.saved && r.saved > P.saved))) { P = JSON.parse(JSON.stringify(r)); P.log = P.log || []; try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} render(); }
+      }
+      this.on = true; this.push(); render();
+    } catch (e) { this.on = false; }
+  },
+  push() {
+    if (!this.on) return;
+    clearTimeout(this.timer);
+    this.timer = setTimeout(() => this.write(), 1500);
+  },
+  async write() {
+    if (this.busy) { this.again = true; return; }
+    this.busy = true;
+    try { await this.db.doc(`progress/${this.uid}`).set({ ...P, course: COURSE.id, course_version: COURSE.version, log: P.log.slice(-800) }); }
+    catch (e) { /* 書けなくても、ブラウザには残っている */ }
+    this.busy = false;
+    if (this.again) { this.again = false; this.write(); }
+  },
+};
 
 // ============ FSRS（FSRS-5 の公開式・既定の重み。簡易実装） ============
 const W = [0.40255, 1.18385, 3.173, 15.69105, 7.1949, 0.5345, 1.4604, 0.0046, 1.54575, 0.1192, 1.01925, 1.9395, 0.11, 0.29605, 2.2698, 0.2315, 2.9898, 0.51655, 0.6621];
@@ -165,7 +199,8 @@ function implicitCredit(itemId, now) {
 }
 const isDue = (id, now = Date.now()) => P.cards[id] && Date.parse(P.cards[id].due) <= now;
 const state = id => P.items[id]?.state || "new";
-const learnable = id => state(id) !== "learned" && (ITEMS.get(id).requires || []).every(r => state(r) === "learned");
+const planned = id => ITEMS.get(id)?.status === "planned";
+const learnable = id => !planned(id) && state(id) !== "learned" && (ITEMS.get(id).requires || []).every(r => state(r) === "learned");
 function dueCards() {
   const ids = [...CARDS.keys()].filter(id => state(CARDS.get(id).item) === "learned" && isDue(id));
   // 交互に出す：同じ項目を続けない
@@ -516,19 +551,47 @@ function viewMap() {
   const ids = COURSE.items.map(i => i.id);
   const edges = COURSE.items.flatMap(i => (i.requires || []).filter(r => ITEMS.has(r)).map(r => ({ a: r, b: i.id })));
   const size = new Map(ids.map(id => { const ls = wrapText(ITEMS.get(id).title, 140, 14, true); return [id, { w: 168, h: ls.length * 19.6 + 30, ls }]; }));
-  const L = layered(ids, edges, "TB", id => size.get(id), 70, 26);
+  // 章ごとに固まりを作り（章の中は前提で段に並べる）、固まりを章の順に格子に並べる
+  const chapters = [...CHAP.keys()].filter(c => ids.some(id => ITEMS.get(id).chapter === c));
+  const orphan = ids.filter(id => !CHAP.has(ITEMS.get(id).chapter));
+  if (orphan.length) chapters.push("");
+  const PADC = 18, HEAD = 30, GAPC = 34;
+  const blocks = chapters.map(cid => {
+    const mem = cid === "" ? orphan : ids.filter(id => ITEMS.get(id).chapter === cid);
+    const inner = edges.filter(e => mem.includes(e.a) && mem.includes(e.b));
+    const l = layered(mem, inner, "TB", id => size.get(id), 46, 18);
+    return { cid, mem, l, w: Math.max(l.w, 150) + PADC * 2, h: l.h + PADC * 2 + HEAD };
+  });
+  // 画面の横長に合わせて、一段の幅を決める
+  const area = blocks.reduce((a, b) => a + (b.w + GAPC) * (b.h + GAPC), 0);
+  const maxRow = Math.max(...blocks.map(b => b.w), Math.sqrt(area * 2.2));
+  const L = { xy: new Map(), w: 0, h: 0 };
+  let x = 0, y = 0, rowH = 0;
+  for (const bl of blocks) {
+    if (x > 0 && x + bl.w > maxRow) { x = 0; y += rowH + GAPC; rowH = 0; }
+    bl.x = x; bl.y = y;
+    const off = (bl.w - PADC * 2 - bl.l.w) / 2;
+    for (const [id, p] of bl.l.xy) L.xy.set(id, { x: x + PADC + off + p.x, y: y + HEAD + PADC + p.y });
+    x += bl.w + GAPC; rowH = Math.max(rowH, bl.h); L.w = Math.max(L.w, x - GAPC);
+  }
+  L.h = y + rowH;
   const col = id => { const s = state(id); if (s === "learned") return (ITEMS.get(id).cards || []).some(c => isDue(c.id)) ? ["#fcefe1", "#d9822b"] : ["#e4f5ec", "#2f9e6e"]; if (s === "learning") return ["#e8effc", "#3b6fd8"]; return ["#f0f2f6", "#9aa3b2"]; };
   let s = "";
-  // 章の色帯
-  const chapIdx = id => CHAP.get(ITEMS.get(id).chapter)?.i ?? 0;
-  for (const [cid, c] of CHAP) {
-    const mem = ids.filter(id => ITEMS.get(id).chapter === cid); if (!mem.length) continue;
-    const xs = mem.map(id => L.xy.get(id)), x0 = Math.min(...xs.map((p, k) => p.x - size.get(mem[k]).w / 2)) - 14, x1 = Math.max(...xs.map((p, k) => p.x + size.get(mem[k]).w / 2)) + 14;
-    const y0 = Math.min(...xs.map((p, k) => p.y - size.get(mem[k]).h / 2)) - 30, y1 = Math.max(...xs.map((p, k) => p.y + size.get(mem[k]).h / 2)) + 14;
-    const p = PAL[c.i % PAL.length];
-    s += `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" rx="18" fill="${p.f}" fill-opacity=".45" stroke="${p.s}" stroke-opacity=".25"/><text x="${x0 + 12}" y="${y0 + 19}" font-size="13" font-weight="700" fill="${p.t}">${esc(c.title)}</text>`;
+  blocks.forEach((bl, k) => {
+    const c = CHAP.get(bl.cid), p = PAL[(c?.i ?? k) % PAL.length];
+    const done = bl.mem.filter(id => state(id) === "learned").length;
+    s += `<rect x="${bl.x}" y="${bl.y}" width="${bl.w}" height="${bl.h}" rx="18" fill="${p.f}" fill-opacity=".5" stroke="${p.s}" stroke-opacity=".35"/>
+<text x="${bl.x + 14}" y="${bl.y + 21}" font-size="13.5" font-weight="700" fill="${p.t}">${esc(c ? `${c.i + 1}. ${c.title}` : "その他")}</text>
+<text x="${bl.x + bl.w - 14}" y="${bl.y + 21}" font-size="12" text-anchor="end" fill="${p.t}">${done}/${bl.mem.length}</text>`;
+  });
+  const sameCh = e => ITEMS.get(e.a).chapter === ITEMS.get(e.b).chapter;
+  // 章をまたぐ前提は、薄い線で（既定は隠す。ボタンで出す）
+  for (const e of edges) {
+    if (sameCh(e)) continue;
+    const p = L.xy.get(e.a), q = L.xy.get(e.b), bp = size.get(e.a), bq = size.get(e.b);
+    s += `<path class="xch" d="M${r1(p.x)},${r1(p.y + bp.h / 2)} C${r1(p.x)},${r1(p.y + bp.h / 2 + 70)} ${r1(q.x)},${r1(q.y - bq.h / 2 - 70)} ${r1(q.x)},${r1(q.y - bq.h / 2 - 2)}" fill="none" stroke="#7d8799" stroke-width="1.3" opacity=".5" marker-end="url(#ah)"/>`;
   }
-  for (const e of edges) s += `<path d="${edgePath(L.xy.get(e.a), L.xy.get(e.b), size.get(e.a), size.get(e.b), "TB")}" fill="none" stroke="#9aa3b2" stroke-width="1.6" marker-end="url(#ah)"/>`;
+  for (const e of edges) if (sameCh(e)) s += `<path d="${edgePath(L.xy.get(e.a), L.xy.get(e.b), size.get(e.a), size.get(e.b), "TB")}" fill="none" stroke="#7d8799" stroke-width="1.6" marker-end="url(#ah)"/>`;
   for (const r of COURSE.relations || []) {
     if (!ITEMS.has(r.from) || !ITEMS.has(r.to)) continue;
     const p = L.xy.get(r.from), q = L.xy.get(r.to);
@@ -538,14 +601,14 @@ function viewMap() {
   for (const id of ids) {
     const p = L.xy.get(id), b = size.get(id), [f, st] = col(id), fr = learnable(id);
     s += `<g class="node" data-id="${id}" style="cursor:pointer">${fr ? `<rect x="${p.x - b.w / 2 - 5}" y="${p.y - b.h / 2 - 5}" width="${b.w + 10}" height="${b.h + 10}" rx="15" fill="none" stroke="#3b6fd8" stroke-width="2.5" opacity=".55"><animate attributeName="opacity" values=".2;.7;.2" dur="2.4s" repeatCount="indefinite"/></rect>` : ""}
-<g filter="url(#sh)"><rect x="${p.x - b.w / 2}" y="${p.y - b.h / 2}" width="${b.w}" height="${b.h}" rx="12" fill="${f}" stroke="${st}" stroke-width="1.5"/></g>
+<g filter="url(#sh)"><rect x="${p.x - b.w / 2}" y="${p.y - b.h / 2}" width="${b.w}" height="${b.h}" rx="12" fill="${planned(id) ? "#fafbfc" : f}" stroke="${st}" stroke-width="1.5"${planned(id) ? ' stroke-dasharray="5 4" opacity=".75"' : ""}/></g>
 <text x="${p.x - b.w / 2 + 10}" y="${p.y - b.h / 2 + 14}" font-size="10.5" fill="${st}" font-weight="700">${esc(id)}</text>${tspans(b.ls, p.x, p.y - b.h / 2 + 13, 14, { bold: true })}</g>`;
   }
-  const svg = svgWrap(`<g transform="translate(0,34)">${s}</g>`, L.w, L.h + 34, "", "");
-  $("#main").innerHTML = `<div class="row" style="justify-content:space-between;margin-bottom:10px"><div><h1>知識の地図</h1><div class="muted small">実線の矢印＝前提、紫の点線＝意味のつながり。光っている項目が、今学べる項目。</div></div>
-<div class="row"><button class="btn" id="relT">つながりの線を隠す</button>${nextItem() ? `<button class="btn primary" id="goNext">次を学ぶ：${esc(ITEMS.get(nextItem()).title)}</button>` : ""}</div></div>
+  const svg = svgWrap(s, L.w, L.h, "", "");
+  $("#main").innerHTML = `<div class="row" style="justify-content:space-between;margin-bottom:10px"><div><h1>知識の地図</h1><div class="muted small">矢印＝前提、紫の点線＝意味のつながり。光っている項目が今学べる項目。項目を押すと前提や関係が出ます。</div></div>
+<div class="row"><button class="btn" id="xT">章をまたぐ前提を出す</button><button class="btn" id="relT">つながりの線を隠す</button>${nextItem() ? `<button class="btn primary" id="goNext">次を学ぶ：${esc(ITEMS.get(nextItem()).title)}</button>` : ""}</div></div>
 <div class="mapwrap" id="mw">${svg}<div class="maptools"><button class="btn" id="zin">＋</button><button class="btn" id="zout">－</button><button class="btn" id="zfit">全体</button></div><div class="side" id="side"></div></div>
-<div class="legend"><span><i style="background:#f0f2f6;border:1px solid #9aa3b2"></i>未学習</span><span><i style="background:#e8effc;border:1px solid #3b6fd8"></i>学習中</span><span><i style="background:#e4f5ec;border:1px solid #2f9e6e"></i>学習済み</span><span><i style="background:#fcefe1;border:1px solid #d9822b"></i>復習の期限</span><span><i style="border:2px solid #3b6fd8"></i>今学べる</span></div>`;
+<div class="legend"><span><i style="background:#f0f2f6;border:1px solid #9aa3b2"></i>未学習</span><span><i style="background:#e8effc;border:1px solid #3b6fd8"></i>学習中</span><span><i style="background:#e4f5ec;border:1px solid #2f9e6e"></i>学習済み</span><span><i style="background:#fcefe1;border:1px solid #d9822b"></i>復習の期限</span><span><i style="border:2px solid #3b6fd8"></i>今学べる</span><span><i style="border:1.5px dashed #9aa3b2"></i>授業はまだ</span></div>`;
   const svgEl = $("#mw svg"); svgEl.removeAttribute("width");
   const vb = svgEl.viewBox.baseVal; const full = { x: vb.x, y: vb.y, w: vb.width, h: vb.height };
   const set = (x, y, w, h) => svgEl.setAttribute("viewBox", `${x} ${y} ${w} ${h}`);
@@ -557,6 +620,8 @@ function viewMap() {
   svgEl.addEventListener("pointerup", () => drag = null);
   svgEl.addEventListener("wheel", e => { e.preventDefault(); zoom(e.deltaY > 0 ? 1.1 : 0.9); }, { passive: false });
   let relOn = true; $("#relT").onclick = () => { relOn = !relOn; svgEl.querySelectorAll(".rel").forEach(el => el.style.display = relOn ? "" : "none"); $("#relT").textContent = relOn ? "つながりの線を隠す" : "つながりの線を出す"; };
+  let xOn = ids.length <= 15; const setX = () => { svgEl.querySelectorAll(".xch").forEach(el => el.style.display = xOn ? "" : "none"); $("#xT").textContent = xOn ? "章をまたぐ前提を隠す" : "章をまたぐ前提を出す"; };
+  setX(); $("#xT").onclick = () => { xOn = !xOn; setX(); };
   if ($("#goNext")) $("#goNext").onclick = () => go("learn", nextItem());
   svgEl.querySelectorAll(".node").forEach(g => g.addEventListener("click", () => showSide(g.dataset.id)));
 }
@@ -567,10 +632,10 @@ function showSide(id) {
   side.innerHTML = `<div class="row" style="justify-content:space-between"><b>${esc(it.title)}</b><button class="btn ghost" id="sclose">×</button></div>
 <div class="small muted">${esc(CHAP.get(it.chapter)?.title || "")}${it.evidence ? ` <span class="pill ${it.evidence}">${evLabel(it.evidence)}</span>` : ""}</div>
 <p style="margin:8px 0">${esc(it.objective)}</p><div class="small"><b>前提：</b>${req}</div>${rel ? `<div style="margin-top:6px">${rel}</div>` : ""}
-<div class="row" style="margin-top:10px"><button class="btn primary" id="sgo">${state(id) === "learned" ? "授業を見直す" : learnable(id) ? "この項目を学ぶ" : "（前提が先）この項目を見る"}</button></div>`;
+${planned(id) ? `<p class="small muted">この項目の授業はまだ書かれていません。${(it.requires || []).every(r => state(r) === "learned") ? "前提はそろっています。AI に「progress.json を渡すので続きを」と頼むと書かれます。" : ""}</p>` : `<div class="row" style="margin-top:10px"><button class="btn primary" id="sgo">${state(id) === "learned" ? "授業を見直す" : learnable(id) ? "この項目を学ぶ" : "（前提が先）この項目を見る"}</button></div>`}`;
   side.style.display = "block";
   $("#sclose").onclick = () => side.style.display = "none";
-  $("#sgo").onclick = () => go("learn", id);
+  if ($("#sgo")) $("#sgo").onclick = () => go("learn", id);
 }
 const evLabel = e => ({ empirical: "実証", theory: "理論", philosophy: "哲学", hypothesis: "仮説" }[e] || e);
 function nextItem() { return COURSE.items.map(i => i.id).find(id => state(id) === "learning") || COURSE.items.map(i => i.id).find(learnable); }
@@ -583,6 +648,7 @@ function viewLearn() {
   if (!id) { $("#main").innerHTML = `<div class="card"><h2>すべての項目を学び終えました</h2><p>あとは復習で保ちましょう。</p><button class="btn primary" onclick="go('review')">復習へ</button></div>`; return; }
   current = id;
   const it = ITEMS.get(id);
+  if (planned(id)) { $("#main").innerHTML = `<div class="card"><h2>${esc(it.title)}</h2><p>${esc(it.objective)}</p><p class="muted">この項目の授業はまだ書かれていません。「データ」から progress.json を書き出して AI に渡すと、続きの授業が書かれます。</p><button class="btn" onclick="go('map')">地図へ</button></div>`; return; }
   if (!L || L.id !== id) L = { id, stage: 0, pre: [], queue: shuffle((it.cards || []).map(c => c.id)), first: {}, done: new Set() };
   if (state(id) === "new") { P.items[id] = { state: "learning", started: new Date().toISOString() }; save(); }
   const lesson = it.lesson || {};
@@ -746,18 +812,31 @@ function viewStats() {
 
 // ---- データ ----
 function viewData() {
-  $("#main").innerHTML = `<div class="card"><h2>学習の記録</h2><p class="muted">記録はこのブラウザに保存されています${memoryOnly ? "（この表示環境では保存できないため、閉じると消えます。書き出してください）" : ""}。AI に次の授業や見直しを頼むときは、書き出したファイル（progress.json）を渡してください。</p>
-<div class="row"><button class="btn primary" id="ex">progress.json を書き出す</button><button class="btn" id="cp">文字としてコピー</button><label class="btn">読み込む<input type="file" id="im" accept=".json,application/json" hidden></label><button class="btn" id="rs">記録を消す</button></div></div>
+  $("#main").innerHTML = `<div class="card"><h2>学習の記録</h2><p class="muted">${cloud.on ? "記録はこのページのデータベースに保存されています。別の端末でも続きから学べ、AI も直接読めます（AI には「学習ページの記録を読んで続きを」と頼めば足ります）。" : `記録はこのブラウザに保存されています${memoryOnly ? "（この表示環境では保存できないため、閉じると消えます。書き出してください）" : ""}。AI に続きを頼むときは、下の記録（progress.json）を渡してください。`}</p>
+<div class="row"><button class="btn primary" id="ex">progress.json を保存</button><button class="btn" id="cp">文字としてコピー</button><label class="btn">読み込む<input type="file" id="im" accept=".json,application/json" hidden></label><button class="btn" id="rs">記録を消す</button></div>
+<div id="rsBox"></div><details style="margin-top:12px"><summary class="small muted" style="cursor:pointer">記録の中身を表示する（選んでコピーできます）</summary><textarea id="raw" readonly style="min-height:180px;font-size:12px"></textarea></details></div>
 <div class="card"><h2>出典</h2>${(COURSE.sources || []).map(s => `<p class="small">${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.citation)}</a>` : esc(s.citation)} <span class="pill">${esc(accessLabel(s.access))}</span>${s.note ? `<br><span class="muted">${esc(s.note)}</span>` : ""}</p>`).join("") || "<p class='muted'>なし</p>"}</div>`;
   const out = () => JSON.stringify({ ...P, course: COURSE.id, course_version: COURSE.version, exported: new Date().toISOString() }, null, 1);
-  $("#ex").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([out()], { type: "application/json" })); a.download = "progress.json"; a.click(); };
+  $("#raw").value = out();
+  $("#ex").onclick = async () => {
+    try {
+      const dl = window.claude && claude.use ? await claude.use("downloads") : null;
+      if (dl) { await dl.save({ filename: "progress.json", data: out() }); return; }
+    } catch (e) { toast("保存できませんでした。コピーを使ってください"); return; }
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([out()], { type: "application/json" })); a.download = "progress.json"; a.click();
+  };
   $("#cp").onclick = () => navigator.clipboard.writeText(out()).then(() => toast("コピーしました"), () => toast("コピーできませんでした"));
   $("#im").onchange = e => { const f = e.target.files[0]; if (!f) return; f.text().then(t => { const p = JSON.parse(t); if (p.course !== COURSE.id) return toast("別の講座の記録です"); P = p; save(); toast("読み込みました"); render(); }).catch(() => toast("読み込めませんでした")); };
-  $("#rs").onclick = () => { if (prompt("記録をすべて消します。消すなら「消す」と入力") === "消す") { P = emptyProgress(); save(); render(); } };
+  $("#rs").onclick = () => {
+    $("#rsBox").innerHTML = `<div class="callout warn" style="margin-top:10px">記録をすべて消します。元に戻せません。<div class="row" style="margin-top:8px"><button class="btn" id="rsNo">やめる</button><button class="btn primary" id="rsYes" style="background:#d1495b;border-color:#d1495b">消す</button></div></div>`;
+    $("#rsNo").onclick = () => $("#rsBox").innerHTML = "";
+    $("#rsYes").onclick = () => { P = emptyProgress(); save(); render(); };
+  };
 }
 
 load();
 render();
+cloud.init();
 </script>
 </body>
 </html>

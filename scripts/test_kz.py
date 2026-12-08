@@ -80,6 +80,18 @@ console.log(JSON.stringify(out));"""
             self.assertAlmostEqual(a[1], b[1], places=9)
 
 
+class PageScript(unittest.TestCase):
+    def test_page_script_parses(self):
+        if subprocess.run(["node", "--version"], capture_output=True).returncode != 0:
+            self.skipTest("node が無い")
+        html = (ROOT / "assets" / "template.html").read_text(encoding="utf-8")
+        js = html[html.rindex("<script>") + 8:html.rindex("</script>")]
+        with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False, encoding="utf-8") as f:
+            f.write(js)
+        r = subprocess.run(["node", "--check", f.name], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+
+
 class Plan(unittest.TestCase):
     def test_frontier_and_due(self):
         now = datetime(2026, 1, 10, tzinfo=timezone.utc)

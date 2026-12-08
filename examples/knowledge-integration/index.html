@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>知識の統合と統合的認知</title>
+<meta name="claude:search" content="「知識の統合と統合的認知」を学ぶための対話型の学習ページ。知識の地図、図解入りの授業、確認テスト、間隔反復の復習、進み具合を一つにまとめた独学用の教材。">
+<style>
+:root{
+  --bg:#f6f7fb;--panel:#fff;--ink:#1d2433;--sub:#5b6476;--line:#e3e7ef;
+  --blue:#3b6fd8;--blue-s:#e8effc;--green:#2f9e6e;--green-s:#e4f5ec;--orange:#d9822b;--orange-s:#fcefe1;
+  --purple:#7a5bd1;--purple-s:#efeafb;--red:#d1495b;--red-s:#fbe7ea;--grey:#9aa3b2;--grey-s:#f0f2f6;
+  --font:"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Meiryo",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.75;font-size:16px}
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px 18px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:17px;margin-right:auto}
+.brand small{display:block;font-weight:400;color:var(--sub);font-size:12px;line-height:1.3}
+nav button{border:0;background:none;font:inherit;color:var(--sub);padding:7px 12px;border-radius:8px;cursor:pointer;font-size:15px}
+nav button.on{background:var(--blue-s);color:var(--blue);font-weight:700}
+nav .badge{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;border-radius:10px;background:var(--orange);color:#fff;font-size:12px;line-height:18px;text-align:center}
+main{max-width:1100px;margin:0 auto;padding:22px 18px 80px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:0 0 18px;box-shadow:0 1px 2px rgba(20,30,60,.04)}
+h1{font-size:24px;margin:0 0 6px}h2{font-size:20px;margin:0 0 12px}h3{font-size:17px;margin:18px 0 8px}
+.muted{color:var(--sub)}.small{font-size:13px}
+.btn{border:1px solid var(--line);background:#fff;font:inherit;padding:8px 16px;border-radius:10px;cursor:pointer;color:var(--ink)}
+.btn:hover{border-color:#c9d1df}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+.btn.ghost{border-color:transparent;background:none;color:var(--blue)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pill{display:inline-block;padding:1px 10px;border-radius:20px;font-size:12px;background:var(--grey-s);color:var(--sub);margin-right:6px}
+.pill.empirical{background:var(--green-s);color:var(--green)}.pill.theory{background:var(--blue-s);color:var(--blue)}
+.pill.philosophy{background:var(--purple-s);color:var(--purple)}.pill.hypothesis{background:var(--orange-s);color:var(--orange)}
+.stepper{display:flex;gap:6px;margin:0 0 16px;flex-wrap:wrap}
+.stepper span{font-size:12px;padding:3px 10px;border-radius:20px;background:var(--grey-s);color:var(--sub)}
+.stepper span.on{background:var(--blue);color:#fff}.stepper span.done{background:var(--green-s);color:var(--green)}
+.prose p{margin:0 0 12px}.prose ul{margin:0 0 12px;padding-left:1.3em}.prose code{background:var(--grey-s);padding:1px 6px;border-radius:5px;font-size:.92em}
+.block{margin:16px 0}
+.example{border-left:4px solid var(--blue);background:var(--blue-s);padding:12px 16px;border-radius:0 10px 10px 0}
+.nonexample{border-left:4px solid var(--grey);background:var(--grey-s);padding:12px 16px;border-radius:0 10px 10px 0}
+.callout{padding:12px 16px;border-radius:10px;border:1px solid}
+.callout.key{background:var(--green-s);border-color:#bfe3cf}.callout.warn{background:var(--orange-s);border-color:#f2d2ad}
+.callout.note{background:var(--grey-s);border-color:var(--line)}.callout.debate{background:var(--purple-s);border-color:#d9cdf6}
+.callout b.t{display:block;font-size:13px;margin-bottom:2px}
+.src{font-size:13px;color:var(--sub);border-top:1px dashed var(--line);padding-top:8px}
+.worked .step{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;background:#fbfcfe}
+.worked .step.hidden .body{filter:blur(6px);user-select:none}
+.figure{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;overflow-x:auto;text-align:center}
+.figure svg{max-width:100%;height:auto}
+.figure .cap{font-size:13px;color:var(--sub);margin-top:4px}
+table.cmp{border-collapse:collapse;width:100%;font-size:15px}
+table.cmp th,table.cmp td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.cmp th{background:var(--blue-s)}
+textarea,input[type=text]{width:100%;font:inherit;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+textarea{min-height:84px}
+.q{font-weight:700;margin:0 0 10px}
+.ans{background:var(--green-s);border-radius:10px;padding:12px 16px;margin:10px 0}
+.grades{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.grades button{border:0;border-radius:10px;padding:10px 6px;font:inherit;cursor:pointer;color:#fff}
+.grades button small{display:block;font-size:11px;opacity:.9}
+.g1{background:var(--red)}.g2{background:var(--orange)}.g3{background:var(--green)}.g4{background:var(--blue)}
+.choice{display:block;width:100%;text-align:left;margin:6px 0;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 14px;font:inherit;cursor:pointer}
+.choice.right{border-color:var(--green);background:var(--green-s)}.choice.wrong{border-color:var(--red);background:var(--red-s)}
+.mapwrap{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;height:70vh;min-height:420px;touch-action:none}
+.mapwrap svg{width:100%;height:100%;cursor:grab}
+.maptools{position:absolute;right:10px;top:10px;display:flex;gap:6px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--sub);margin:10px 2px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px}
+.side{position:absolute;left:10px;bottom:10px;max-width:min(420px,calc(100% - 20px));background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:0 6px 20px rgba(20,30,60,.12);display:none}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.stat b{display:block;font-size:28px}
+.list a{display:block;padding:8px 10px;border-radius:8px;color:var(--ink);text-decoration:none;cursor:pointer}
+.list a:hover{background:var(--grey-s)}
+.progress{height:8px;background:var(--grey-s);border-radius:5px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--green)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1d2433;color:#fff;padding:8px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:.95}
+.blank select{font:inherit;border:1px solid var(--line);border-radius:8px;padding:2px 6px}
+@media (max-width:640px){.card{padding:16px}.grades{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <div class="brand" id="brand"></div>
+  <nav id="nav">
+    <button data-v="map">地図</button><button data-v="learn">学ぶ</button><button data-v="review">復習<span class="badge" id="dueBadge"></span></button><button data-v="stats">進み具合</button><button data-v="data">データ</button>
+  </nav>
+</div></header>
+<main id="main"></main>
+<div class="toast" id="toast"></div>
+<script id="course-data" type="application/json">{"id": "knowledge-integration", "title": "知識の統合と統合的認知", "version": "1", "language": "ja", "goal": "「一つの視点」は可能か——Q1〜Q3に、証拠の強さを付けて自分で答えられるようになる", "audience": "ユーリイ。認知科学は独学。2026-12-07 の教科書を土台にする", "chapters": [{"id": "C1", "title": "認知の容量と構造", "summary": "同時に扱えるまとまりと関係には小さな上限があり、統合はまとまりを大きくするか順にたどるかで実現される"}, {"id": "C2", "title": "知識表象", "summary": "知識はチャンク・スキーマ・検索構造として置かれ、理解は状況モデルを作ること"}, {"id": "C3", "title": "熟達の認知科学", "summary": "熟達者は下位の知識を消さず、まとめた形で使う。ただし領域を越えては移らない"}, {"id": "C4", "title": "類推・抽象化・転移", "summary": "関係の写像と事例の比較が、分野をまたぐ構造を取り出す"}, {"id": "C5", "title": "高次化の発達理論", "summary": "下位を保ったまま、より高い水準の表象を作る過程"}, {"id": "C6", "title": "概念統合と概念変化", "summary": "二つの知識体系を混ぜると何が生まれ、理解の枠組みはどう変わるか"}, {"id": "C7", "title": "暗黙知", "summary": "下位の知識は、全体を見るために従属的に働いている"}, {"id": "C8", "title": "脳における記憶の統合と分離", "summary": "脳は記憶をまとめると同時に区別して保つ"}, {"id": "C9", "title": "学問の統合の理論", "summary": "還元による統一と、還元しない統合"}, {"id": "C10", "title": "問いへの答え", "summary": "Q1〜Q3に証拠の強さを付けて答え、訓練と確かめ方を設計する"}], "items": [{"id": "K01", "title": "作業記憶と長期記憶", "chapter": "C1", "objective": "作業記憶と長期記憶を区別して説明できる", "requires": [], "evidence": "empirical", "level": "understand", "kind": "concept", "sources": ["S-cowan2001"], "lesson": {"pretest": [{"q": "物理学と生物学をよく知っている人は、木を見るとき、両方の知識を「同時に意識して」いるか。", "a": "知識は長期記憶にあるが、ある瞬間に意識で扱える量（作業記憶）はごく少ない。「知っている」と「いま意識している」は別のこと。"}], "hook": "Q2「下位の知識を意識したままでいられるか」は、知っていることと、いま意識していることを分けないと答えられない。その区別がこの項目。", "blocks": [{"type": "text", "md": "**作業記憶**は、いま考えている内容を一時的に保ち、操作する働き。暗算の途中の数字、読んでいる文の主語を覚えておく、といった場面で使う。\n\n**長期記憶**は、知識や経験を長く蓄える貯蔵。はっきりした容量の上限は知られていないが、蓄えた内容はそのままでは考えに使えず、**取り出して**作業記憶に載せる必要がある。"}, {"type": "diagram", "kind": "flow", "direction": "LR", "title": "知っていることと、いま意識していること", "text": "長期記憶\\n（知っていること） -> 作業記憶\\n（いま意識していること） : 取り出す\n作業記憶\\n（いま意識していること） -> 長期記憶\\n（知っていること） : 覚える\n作業記憶\\n（いま意識していること） -> *考える・判断する*"}, {"type": "compare", "title": "二つの記憶", "columns": ["", "作業記憶", "長期記憶"], "rows": [["役割", "いま考えている内容を保ち、操作する", "知識や経験を蓄える"], ["容量", "小さい（次の項目）", "はっきりした上限は知られていない"], ["問いとの関係", "「いま意識している」", "「知っている」"]]}, {"type": "callout", "tone": "warn", "md": "「物理学と生物学を同時に意識して木を見ている」という言い方は、二つに分けて読む必要がある。両方を**知っている**（長期記憶）ことは可能。両方の要素を**いま同時に扱う**（作業記憶）ことは、容量の上でほぼ無理。"}, {"type": "source", "ids": ["S-cowan2001"], "md": "二つの記憶の区別そのものは、認知心理学で広く確かめられている（実証）。"}], "explain": ["Q2 に答えるのに、なぜ「知っていること」と「いま意識していること」を分ける必要があるのか。", "あなたが今日使った知識を一つ挙げ、それが長期記憶から作業記憶へ取り出された場面を説明する。"], "summary": "知っていること（長期記憶）と、いま意識していること（作業記憶）は別。統合を論じるときは、どちらの話をしているかを必ず分ける。", "map": {"links": [{"from": "K01", "to": "K02", "label": "の容量を数える"}, {"from": "K01", "to": "K23", "label": "の区別を現象の側から言い直す"}], "blanks": 1}}, "cards": [{"type": "qa", "q": "いま考えている内容を一時的に保ち、操作する働きを何と呼ぶか。", "a": "作業記憶。", "id": "K01-1"}, {"type": "qa", "q": "長期記憶にある知識を考えに使うには、何が必要か。", "a": "取り出して、作業記憶に載せること。", "id": "K01-2"}, {"type": "mcq", "q": "「両分野の知識を同時に意識して木を見ている」の、最もありそうな解釈は？", "choices": ["両分野の要素を作業記憶で同時に扱っている", "両分野の知識を長期記憶に持ち、必要な部分を取り出したりまとめた形で使ったりしている", "長期記憶の容量が足りないので、両分野は持てない"], "answer": 1, "explain": "要素のまま同時に扱うのは容量の上で無理。長期記憶の容量に上限は知られていない。", "id": "K01-3"}]}, {"id": "K02", "title": "容量はチャンクで数える", "chapter": "C1", "objective": "容量の上限を、項目の数ではなくチャンクの数として説明できる", "requires": ["K01"], "evidence": "empirical", "level": "understand", "kind": "concept", "sources": ["S-cowan2001", "S-miller1956"], "lesson": {"pretest": [{"q": "「F B I C I A」は何個として覚えられるか。", "a": "FBI と CIA を知っている人には2個（2チャンク）。数えるのは文字ではなくまとまり。"}, {"q": "注意の中で同時に扱えるまとまりの数は、7くらいか、4くらいか。", "a": "4くらい（3〜5）。7±2 は大まかな見積もりだった。"}], "hook": "作業記憶が小さいなら、どれくらい小さいのか。数え方を間違えると、統合の限界を取り違える。", "blocks": [{"type": "text", "md": "Miller (1956) の「7±2」は有名だが、Cowan によれば大まかな見積もりであり、修辞的な表現でもあった。Miller の論文の中心は、**まとめる（チャンク化する）ことで実効的な容量を増やせる**という点にあった。\n\nCowan (2001) は多様な実験をまとめ、本当の上限は**3〜5チャンク、平均およそ4**だと論じた。これを「注意の焦点」の容量として提案している。"}, {"type": "diagram", "kind": "table", "title": "数えているのはチャンク", "text": "入力 | 知らない人 | FBI・CIAを知っている人\nF B I C I A | 6チャンク | *2チャンク*\n容量（約4）との関係 | 超える | 余裕がある"}, {"type": "callout", "tone": "key", "md": "数えるのは**チャンク**であって情報量ではない。チャンクの大きさは知識で変わる。だから「容量は4」でも、知識のある人ほど多くを扱える。"}, {"type": "callout", "tone": "note", "md": "上限がそのまま見えるのは、再符号化（まとめ直し）の余地が無いように条件を整えたときだけ。日常の思考では、チャンク化や長期記憶の助けが常に働いている。"}, {"type": "source", "ids": ["S-cowan2001", "S-miller1956"], "md": "約4チャンクという見積もりは実証研究のまとめ。数の細部や神経的な基盤には論争がある（K04 の後の「異論」参照）。"}], "explain": ["「容量は4チャンクなので、人は4分野しか統合できない」という推論のどこが誤りか。"], "summary": "注意の中で同時に扱えるのは約4チャンク。ただしチャンクの中身は知識によって大きくなるので、扱える情報量は知識で増える。", "map": {"links": [{"from": "K02", "to": "K03", "label": "とは別の上限がある"}, {"from": "K02", "to": "K05", "label": "の単位を詳しく分ける"}], "blanks": 1}}, "cards": [{"type": "cloze", "text": "Cowan (2001) によれば、注意の焦点で同時に扱えるのは平均およそ{{4}}チャンク。", "id": "K02-1"}, {"type": "qa", "q": "容量の上限を数えるとき、何の数を数えるか。", "a": "チャンク（意味のあるまとまり）の数。情報の量や文字数ではない。", "id": "K02-2"}, {"type": "mcq", "q": "Miller の「7±2」論文の中心にあった論点は？", "choices": ["短期記憶はちょうど7項目", "まとめることで実効的な容量を増やせる", "長期記憶にも上限がある"], "answer": 1, "id": "K02-3"}, {"type": "explain", "q": "「容量は4チャンクなので、人は4分野しか統合できない」の誤りを説明する。", "a": "チャンクの中身の大きさは知識で変わる。分野の数と、一度に扱うチャンクの数は対応しない。", "id": "K02-4"}]}, {"id": "K03", "title": "関係の複雑さの上限", "chapter": "C1", "objective": "関係的複雑性の上限（四項関係）を説明できる", "requires": ["K02"], "evidence": "empirical", "level": "understand", "kind": "concept", "sources": ["S-halford1998", "S-halford2005"], "lesson": {"pretest": [{"q": "研究者に統計の交互作用のグラフを読ませると、何要因の交互作用で正答が偶然の水準まで落ちるか。", "a": "5要因。3から4要因で大きく落ち、5要因では偶然の水準になった（Halford ら 2005）。"}], "hook": "まとまりの数とは別に、「いくつの要素を同時に結びつけられるか」という上限がある。統合は関係を作ることなので、こちらの上限がより直接に効く。", "blocks": [{"type": "text", "md": "Halford, Wilson & Phillips (1998) は、作業記憶の上限は**並列に処理できる関係の複雑さ**で定義するのがよいと論じた。関係の複雑さは、その関係が同時に結びつける要素（引数）の数で数える。\n\n彼らの主張では、成人は**四項関係を一つ**並列に処理するあたりに緩やかな上限がある。"}, {"type": "diagram", "kind": "steps", "title": "関係の次数", "text": "単項: 「この木は高い」\n二項: 「AはBより高い」\n三項: A>B, B>C ゆえに A>C\n四項: 3要因の交互作用で結果を読む"}, {"type": "text", "md": "Halford ら (2005) は研究者30人に、統計的交互作用のグラフを解釈させた。この課題は全変数を同時に考える必要があり、小さな部分に分けにくい。正答率と速さは3要因から4要因で大きく落ち、5要因では偶然の水準になった。"}, {"type": "diagram", "kind": "flow", "direction": "LR", "title": "交互作用の解釈（Halford ら 2005 の結果の要約）", "text": "2〜3要因 -> 4要因 : 正答が大きく落ちる\n4要因 -> 5要因 : 偶然の水準", "note": "数値は示さず、論文要旨の記述を図にしたもの"}, {"type": "callout", "tone": "key", "md": "統合とは関係を作ること。だから「いくつの要素を一度に結びつけられるか」の上限（約4）は、統合の限界をより直接に決める。"}, {"type": "source", "ids": ["S-halford1998", "S-halford2005"], "md": "1998 は理論、2005 は実験（実証）。どちらも要旨で確認。"}], "explain": ["なぜ交互作用の課題は、小さな部分に分けて解くことが難しいのか。", "項目の数の上限と、関係の複雑さの上限は、何が違うのか。"], "summary": "同時に結びつけられる要素はおよそ4つまで。分けて処理できない課題では、それを超えると理解が崩れる。", "map": {"links": [{"from": "K03", "to": "K04", "label": "を超える方法"}, {"from": "K03", "to": "K18", "label": "の段階を発達で見る"}], "blanks": 1}}, "cards": [{"type": "qa", "q": "関係の複雑さは、何の数で数えるか。", "a": "関係が同時に結びつける要素（引数）の数。", "id": "K03-1"}, {"type": "cloze", "text": "Halford らによれば、成人は{{四項}}関係を一つ並列に処理するあたりに上限がある。", "id": "K03-2"}, {"type": "mcq", "q": "Halford ら (2005) で、交互作用の解釈が偶然の水準まで落ちたのは？", "choices": ["3要因", "4要因", "5要因"], "answer": 2, "explain": "3から4で大きく落ち、5で偶然の水準。", "id": "K03-3"}, {"type": "discriminate", "q": "「AはBより高く、BはCより高い。だからAはCより高い」を一度に考える。これは何項関係か。", "choices": ["二項", "三項", "四項"], "answer": 1, "id": "K03-4"}]}, {"id": "K04", "title": "分割と概念的チャンク化", "chapter": "C1", "objective": "分割処理と概念的チャンク化を区別し、後者が何を失うかを説明できる", "requires": ["K03"], "evidence": "theory", "level": "analyze", "kind": "concept", "sources": ["S-halford1998"], "lesson": {"pretest": [{"q": "「速さ」を一つの量として使っている間、それが「距離÷時間」だということを同時に使えるか。", "a": "同時には使えない。畳んで一つの量にした間は、内部の関係にアクセスできない。展開すれば戻れる。"}], "hook": "上限（約4）より複雑なものを人はどう扱うのか。その二つの方法と代償が、Q2 への最初の直接の答えになる。この講座全体の鍵。", "blocks": [{"type": "text", "md": "Halford らは、上限を超えるための二つの方法を挙げる。\n\n- **分割**：課題を、上限を超えない部分に分けて順に処理する。複雑な証明を一歩ずつたどる。全体を一度には見ていないが、各部分の関係は失われない。\n- **概念的チャンク化**：表象を「畳んで」次元を減らす。「距離÷時間」を「速さ」という一つの変数として扱う。処理は軽くなるが、**畳んでいる間は内部の関係を同時には使えない**。"}, {"type": "diagram", "kind": "matrix", "title": "二つの方法を2つの軸で見る", "text": "x: 全体を一度に見ない | 全体を一度に見る\ny: 内部の関係を同時に使えない | 内部の関係を保つ\n左上: 分割\\n（順にたどる）\n右上: （上限があるのでできない）\n左下: —\n右下: 概念的チャンク化\\n（畳んで一つに）"}, {"type": "diagram", "kind": "cycle", "title": "畳むと展開する", "text": "中心: 速さ\n距離と時間（要素）\n畳む：速さ＝1つの量\n速さで考える\n展開：距離÷時間に戻す"}, {"type": "callout", "tone": "key", "md": "Q2 への答えは二つに分かれる。①高次の単位で考えている瞬間、内部の関係は**同時には**意識されない。②しかし内部は消えておらず、**展開すれば**戻れる。問題は「同時に意識できるか」ではなく、「必要なときに展開できるか」と「畳んだままでも内部構造が判断の質に効いているか」。後者は第3章と第7章へ。"}, {"type": "callout", "tone": "debate", "md": "関係的複雑性の理論には、同じ課題を線形の逐次処理で説明できるという批判や、ACT-R の活性化の上限で説明できるという反論がある。「4」という数の神経的な基盤もはっきりしない。この講座は細かな数字より、「同時に扱える関係には小さな上限があり、まとまりを大きくすると迂回される」という点を前提に使う。"}, {"type": "source", "ids": ["S-halford1998"], "md": "分割と概念的チャンク化の区別は理論（要旨で確認）。Q2 への当てはめは元の教科書の解釈。"}], "explain": ["分割と概念的チャンク化を、「全体を見ているか」「内部の関係を保っているか」で比べると、どう違うか。", "あなたの得意分野から概念的チャンク化の例を一つ挙げ、畳んだ状態で使えなくなる関係を書く。"], "summary": "上限を超えるには、分けて順にたどる（分割）か、畳んで一つにする（概念的チャンク化）。後者は軽くなる代わりに、畳んでいる間は内部の関係を同時には使えない。統合の質は、どこを畳み、どこを展開できるように残すかで決まる（仮説）。", "map": {"links": [{"from": "K04", "to": "K23", "label": "と同じ構造を現象の側から言う"}, {"from": "K04", "to": "K11", "label": "の熟達者版"}, {"from": "K03", "to": "K04", "label": "を超える方法"}], "blanks": 2}}, "cards": [{"type": "qa", "q": "概念的チャンク化の代償は何か。", "a": "畳んでいる間、内部の関係（例：速さ＝距離÷時間）に同時にはアクセスできない。", "id": "K04-1"}, {"type": "discriminate", "q": "長い証明を、一行ずつ前の行とだけ照らしながら最後までたどる。これはどちらか。", "choices": ["分割", "概念的チャンク化"], "answer": 0, "explain": "全体を一度に見ないが、各部分の関係は保つ。", "id": "K04-2"}, {"type": "discriminate", "q": "「需要と供給の関係」を「市場」という一語で扱って議論を進める。これはどちらか。", "choices": ["分割", "概念的チャンク化"], "answer": 1, "id": "K04-3"}, {"type": "qa", "q": "Q2 は、この理論ではどんな二つの問いに分かれるか。", "a": "必要なときに展開できるか。畳んだままでも内部構造が判断の質に効いているか。", "id": "K04-4"}, {"type": "explain", "q": "「高次の統合で見ているとき下位は消えている」という主張を、概念的チャンク化の考えで正確に言い直す。", "a": "消えてはいない。同時には使えないが、展開すれば戻れる。", "id": "K04-5"}]}, {"id": "K05", "title": "チャンク・スキーマ・検索構造", "chapter": "C2", "objective": "チャンク・スキーマ・検索構造を定義し、例で区別できる", "requires": ["K02"], "status": "planned"}, {"id": "K06", "title": "再構成的記憶", "chapter": "C2", "objective": "記憶が再生ではなく再構成であることを、スキーマの働きとして説明できる", "requires": ["K05"], "status": "planned"}, {"id": "K07", "title": "状況モデルと構築統合", "chapter": "C2", "objective": "文章理解の三水準を区別し、構築統合モデルの二段階を説明できる", "requires": ["K05"], "status": "planned"}, {"id": "K08", "title": "チャンクとテンプレート", "chapter": "C3", "objective": "Chase & Simon の実験とテンプレート理論の要点を説明できる", "requires": ["K05"], "status": "planned"}, {"id": "K09", "title": "表面特徴と深層構造", "chapter": "C3", "objective": "初心者と熟達者の問題分類の違いを、表面特徴と深層構造で説明できる", "requires": ["K05"], "status": "planned"}, {"id": "K10", "title": "長期作業記憶", "chapter": "C3", "objective": "長期作業記憶の考えと、それへの批判を説明できる", "requires": ["K05"], "status": "planned"}, {"id": "K11", "title": "知識のカプセル化", "chapter": "C3", "objective": "知識のカプセル化と疾患スクリプトを説明し、「二つの世界」説と区別できる", "requires": ["K04", "K05"], "status": "planned"}, {"id": "K12", "title": "構造写像理論", "chapter": "C4", "objective": "構造写像理論の二原則（関係の写像、体系性）を説明できる", "requires": ["K05"], "status": "planned"}, {"id": "K13", "title": "一事例と二事例", "chapter": "C4", "objective": "Gick & Holyoak の実験から、一つの事例と二つの事例の違いを説明できる", "requires": ["K12"], "status": "planned"}, {"id": "K14", "title": "類推的符号化", "chapter": "C4", "objective": "類推的符号化の実験とその効果を説明できる", "requires": ["K13"], "status": "planned"}, {"id": "K15", "title": "遠転移の否定的証拠", "chapter": "C4", "objective": "遠転移の否定的な証拠が何を否定し、何を否定しないかを説明できる", "requires": ["K14"], "status": "planned"}, {"id": "K16", "title": "表象の再記述", "chapter": "C5", "objective": "表象の再記述の考えと、暗黙から明示への水準を説明できる", "requires": ["K05"], "status": "planned"}, {"id": "K17", "title": "反省的抽象", "chapter": "C5", "objective": "ピアジェの反省的抽象を経験的抽象と区別できる", "requires": ["K05"], "status": "planned"}, {"id": "K18", "title": "スキル理論の階層", "chapter": "C5", "objective": "フィッシャーのスキル理論の「単一→写像→システム→システムのシステム」を説明できる", "requires": ["K03"], "status": "planned"}, {"id": "K19", "title": "統合的複雑性", "chapter": "C5", "objective": "統合的複雑性の尺度で文章を評価できる", "requires": [], "status": "planned"}, {"id": "K20", "title": "概念統合ネットワーク", "chapter": "C6", "objective": "統合ネットワークの四つの空間と、創発構造を生む三つの過程を説明できる", "requires": ["K12"], "status": "planned"}, {"id": "K21", "title": "ブレンディングへの批判", "chapter": "C6", "objective": "ブレンディング理論への主な批判を述べられる", "requires": ["K20"], "status": "planned"}, {"id": "K22", "title": "概念変化と説明の共存", "chapter": "C6", "objective": "概念変化の主な立場と、「説明の共存」の考えを説明できる", "requires": ["K05"], "status": "planned"}, {"id": "K23", "title": "焦点的意識と従属的意識", "chapter": "C7", "objective": "焦点的意識と従属的意識、近位項と遠位項、from-to構造を説明できる", "requires": [], "evidence": "philosophy", "level": "understand", "kind": "concept", "sources": ["S-polanyi1962", "S-polanyi1966", "S-tacit-ja"], "lesson": {"pretest": [{"q": "ピアニストが演奏中に、注意を音楽から自分の指へ移すと何が起きるか。", "a": "演奏がつまずく。指は「音楽を弾くために頼られる」形で知られていて、それ自体に注意を向けると全体の意味が壊れる。"}], "hook": "Q2「下位の知識を意識しながら全体を認知できるか」に、最も直接に答える考え方。答えは「半分正しく、半分誤り」。", "blocks": [{"type": "text", "md": "ポランニー (1962) は二つの知り方を区別した。\n\n- **焦点的な知**：対象に注意を向けて知る。\n- **従属的な知**：別のものに注意を向けるために、それを**頼りにして**知る。\n\n包括的な全体に焦点を当てているとき、私たちは細部を従属的に知っている。細部はそれ自体としてではなく、**全体への寄与**として知られる。そして、従属的に知られている限り、それは \"cannot be known at the same time in themselves\" とポランニーは述べる。"}, {"type": "text", "md": "1966年の論文では、従属的に知られる手がかりを**近位項**、焦点的に知られるものを**遠位項**と呼んだ。暗黙的に知るとは、近位項**から**遠位項**へ**注意を向け、細部を一つの全体へ統合すること。この向きが **from-to 構造**。"}, {"type": "diagram", "kind": "flow", "direction": "LR", "title": "from-to 構造", "text": "近位項\\n（従属的に知る：指、手がかり、知識） -> *遠位項*\\n（焦点的に知る：音楽、対象、世界） : 頼りにして注意を向ける"}, {"type": "example", "title": "知覚", "md": "物の大きさや形を、視野の手がかり、目の筋肉、内耳の平衡感覚など、絶えず変わる多数の手がかりを統合して、一つの対象として見ている。手がかりは近位項、対象が遠位項。"}, {"type": "example", "title": "統合された視点", "md": "複数の分野の知識が近位項となり、それを通して対象（遠位項）が一つのものとして見える。Q1 の「統合された視点で見る」ことの一つの記述として読める。"}, {"type": "compare", "title": "第1章との対応", "columns": ["", "概念的チャンク化（K04）", "従属的意識（K23）"], "rows": [["何の理論か", "処理容量（認知心理学）", "知り方（哲学的認識論）"], ["下位の扱い", "畳まれて同時には使えない", "全体への寄与として働いている"], ["下位の評価", "代償（失われる関係）", "積極的な働き"]]}, {"type": "callout", "tone": "warn", "md": "「下位は意識から消える」でも「下位も同時に意識している」でもない。下位は**全体を見るために頼りにされる形で**意識されており、その間は**それ自体としては**同時に知られない。"}, {"type": "source", "ids": ["S-polanyi1962", "S-polanyi1966"], "md": "哲学的な認識論であり、実験で確かめられたモデルではない（哲学）。第1・3章の実証的な知見とは整合する。"}], "explain": ["自分が熟達している技能を一つ選び、近位項と遠位項を挙げる。近位項に注意を向けると何が起きるか。", "「下位の知識を同時に意識しながら全体を見る」という言い方を、ポランニーの用語で正確に言い直す。"], "summary": "全体を見ているとき、細部は消えずに「全体への寄与」として従属的に働いている。ただしその間、細部をそれ自体としては知れない。近位項から遠位項へ向かう from-to 構造が、統合された見方の形。", "map": {"links": [{"from": "K23", "to": "K24", "label": "を往復にする"}, {"from": "K23", "to": "K25", "label": "と通俗的な用法を区別する"}, {"from": "K04", "to": "K23", "label": "と同じ構造を現象の側から言う"}], "blanks": 2}}, "cards": [{"type": "qa", "q": "従属的な知とは何か。", "a": "別のものに注意を向けるために、それを頼りにして知ること。細部は全体への寄与として知られる。", "id": "K23-1"}, {"type": "cloze", "text": "従属的に知られる手がかりを{{近位項}}、焦点的に知られるものを{{遠位項}}と呼ぶ。", "id": "K23-2"}, {"type": "discriminate", "q": "自転車に乗っていて、道の先の車に注意を向けている。そのときのペダルを踏む足の感覚は？", "choices": ["焦点的に知られている", "従属的に知られている"], "answer": 1, "id": "K23-3"}, {"type": "mcq", "q": "Q2 に対するポランニーの答えに最も近いものは？", "choices": ["下位は意識から完全に消える", "下位も全体と同時に、それ自体として意識されている", "下位は全体への寄与として働くが、その間それ自体としては知られない"], "answer": 2, "id": "K23-4"}, {"type": "explain", "q": "概念的チャンク化（K04）と従属的意識の、いちばん大事な違いは何か。", "a": "チャンク化は内部が使えなくなる「代償」とみる。ポランニーは下位が全体を支える「積極的な働き」とみる。", "id": "K23-5"}]}, {"id": "K24", "title": "明示化と再統合", "chapter": "C7", "objective": "細部への注意が全体の意味を壊すこと、明示化と再統合の関係を説明できる", "requires": ["K23"], "evidence": "philosophy", "level": "analyze", "kind": "argument", "sources": ["S-polanyi1962", "S-tacit-ja"], "lesson": {"pretest": [{"q": "細部を分析すると全体の意味は壊れる。では分析は無駄か。", "a": "無駄ではない。分析で一度壊れた意味は、細部を再び内在化すると取り戻され、深まりうる（とポランニーは論じた、と紹介される）。"}], "hook": "細部を見ると全体が壊れるなら、統合と分析は対立するのか。答えは「往復」。あなたの「版を重ねる」整理法とも重なる。", "blocks": [{"type": "text", "md": "ポランニーは、細部が全体に対して持つ関わりを細部の**意味**と呼び、注意を細部だけに向けるとその意味を壊すと論じた。\n\nしかし、注意を細部に切り替えることで、暗黙的な知り方を減らし、**明示的な推論**に置き換えることもできる（1962）。分析によって一度壊れた全体の意味は、細部を**再び内在化**することで取り戻される。"}, {"type": "diagram", "kind": "cycle", "title": "統合・明示化・再統合の往復", "text": "中心: 深まる理解\n統合：細部を通して全体を見る\n明示化：細部に注意を移す（全体は一時的に壊れる）\n分析・修正：細部を確かめる\n再統合：細部を再び内在化する"}, {"type": "text", "md": "**内在化**とは、統合された細部が観察の対象ではなくなり、それを**通して**他のものを見る手段として働くようになること。ポランニーは道具や理論を使いこなすとき、その中に「住み込む（indwelling）」と表現した。理論を学ぶとは、理論を眺めることではなく、理論を通して世界を見ることになる。"}, {"type": "callout", "tone": "warn", "md": "「分析を経て再統合された理解は、分析前より深くなりうる」という点は、『暗黙知の次元』で展開されると**一般に紹介される**考え。元の教科書は原典の該当箇所を確認していない。次に読むときに確かめる点。"}, {"type": "callout", "tone": "note", "md": "この往復は、第3章の熟達者の検索構造、第5章の表象の再記述、K04 の「展開」と対応する。統合は一度で終わる状態ではなく、往復の過程として捉える（元の教科書の仮説）。"}, {"type": "source", "ids": ["S-polanyi1962", "S-tacit-ja"], "md": "細部への注意が全体を壊す点は原典の抜粋で確認（哲学）。再統合で深まる点は未確認。"}], "explain": ["なぜ細部に注意を向けると全体の意味が壊れるのか。近位項・遠位項の言葉で説明する。", "あなたがノートを「版で重ねて」整理するやり方は、この往復のどの段階にあたるか。"], "summary": "細部の分析（明示化）は全体を一時的に壊すが、細部を再び内在化すれば全体は取り戻され、深まりうる。統合は「統合→明示化→再統合」の往復として行う。", "map": {"links": [{"from": "K24", "to": "K16", "label": "と対応する（暗黙→明示）"}, {"from": "K24", "to": "K04", "label": "の「展開」を往復にする"}], "blanks": 1}}, "cards": [{"type": "qa", "q": "ポランニーのいう細部の「意味」とは何か。", "a": "細部が全体に対して持つ関わり（全体への寄与）。", "id": "K24-1"}, {"type": "qa", "q": "内在化とは何か。", "a": "統合された細部が観察の対象ではなくなり、それを通して他のものを見る手段として働くようになること。", "id": "K24-2"}, {"type": "mcq", "q": "この講座で、まだ原典で確かめていない主張はどれか。", "choices": ["細部に注意を向けると全体の意味が壊れる", "分析を経て再統合された理解は、分析前より深くなりうる", "従属的に知られている細部は、その間それ自体としては知られない"], "answer": 1, "id": "K24-3"}, {"type": "explain", "q": "統合と分析は対立するか。往復の考えで答える。", "a": "対立しない。明示化で一時的に壊れた全体は、再統合で取り戻され深まりうる。統合は往復の過程。", "id": "K24-4"}]}, {"id": "K25", "title": "二つの「暗黙知」", "chapter": "C7", "objective": "ポランニーの暗黙知と、経営学で流通する暗黙知の違いを説明できる", "requires": ["K23"], "evidence": "philosophy", "level": "understand", "kind": "debate", "sources": ["S-polanyi1962", "S-osaka"], "lesson": {"pretest": [{"q": "「暗黙知」とは、まだ言葉にされていないノウハウのことか。", "a": "それは経営学で広まった通俗的な用法。ポランニーの暗黙知は、あらゆる知り方に含まれる「細部から全体への統合の働き」そのもの。"}], "hook": "日本では「暗黙知」は SECI モデルの意味で知られている。その意味で読むと、ポランニーの議論も統合の問いも取り違える。", "blocks": [{"type": "text", "md": "日本では「暗黙知」は、野中郁次郎らの知識創造理論（SECIモデル）を通じて広まった。そこでの暗黙知は「言葉にされていないノウハウ」で、**形式知に変換されるべきもの**として扱われることが多い。大阪大学の論文は、ポランニー本来の暗黙知と経営学の用法は別物と考えるのが適当だと指摘している。\n\nポランニーの暗黙知は、あらゆる知り方に含まれる、**細部から全体への統合の働き**そのもの。彼は、すべての知識は暗黙的な知り方の構造を持つと述べた。"}, {"type": "diagram", "kind": "table", "title": "二つの「暗黙知」", "text": "観点 | 経営学（SECI）の用法 | ポランニー\n何を指すか | 言葉にされていない技能・ノウハウ | あらゆる知り方に含まれる統合の働き\n言葉にできるか | 形式知へ変換できる・すべき | 細部は明示化できるが、統合の働きは残る\n統合の向き | 暗黙 → 形式（変換） | 明示的な知識 → 暗黙的に働く形（内在化）"}, {"type": "callout", "tone": "key", "md": "統合とは、暗黙知を形式知に「変換」することではない。明示的な知識を、暗黙的に働く形へ「**内在化**」することでもある。"}, {"type": "callout", "tone": "debate", "md": "ポランニーの理論は、ゲシュタルト心理学の図と地の関係を、あらゆる知り方に広げたものと解釈できる。その広げ方が行き過ぎだという批判がある。また、焦点的・従属的意識の区別は、実験で操作・測定できる形には定式化されていない。"}, {"type": "source", "ids": ["S-polanyi1962", "S-osaka"], "md": "用語の違いの指摘は二次資料（論文の紹介）による。"}], "explain": ["SECI モデルの「暗黙知」とポランニーの「暗黙知」を、対象・変換の可否・統合の向きの三つで比べる。"], "summary": "ポランニーの暗黙知は「未言語化のノウハウ」ではなく、細部から全体への統合の働き。統合は変換ではなく、明示的な知識の内在化でもある。", "map": {"links": [{"from": "K25", "to": "K24", "label": "の向きを取り違えない"}], "blanks": 1}}, "cards": [{"type": "qa", "q": "ポランニーの「暗黙知」は何を指すか。", "a": "あらゆる知り方に含まれる、細部から全体への統合の働き。", "id": "K25-1"}, {"type": "discriminate", "q": "「ベテランの勘をマニュアルに書き起こして、新人に渡す」。これはどちらの「暗黙知」の考え方か。", "choices": ["経営学（SECI）の用法", "ポランニーの用法"], "answer": 0, "id": "K25-2"}, {"type": "mcq", "q": "統合の向きとして、ポランニーの考えに合うのは？", "choices": ["暗黙知を形式知に変換する", "明示的な知識を、暗黙的に働く形へ内在化する", "形式知を捨てて暗黙知だけにする"], "answer": 1, "id": "K25-3"}]}, {"id": "K26", "title": "相補的学習系", "chapter": "C8", "objective": "相補的学習系の考えと、なぜ二つの学習系が必要かを説明できる", "requires": ["K05"], "status": "planned"}, {"id": "K27", "title": "スキーマと速い固定化", "chapter": "C8", "objective": "既存のスキーマが新しい記憶の統合を速めることを、Tse らの実験で説明できる", "requires": ["K26"], "status": "planned"}, {"id": "K28", "title": "記憶統合とパターン分離", "chapter": "C8", "objective": "記憶統合とパターン分離の関係を説明できる", "requires": ["K26"], "status": "planned"}, {"id": "K29", "title": "還元による統一", "chapter": "C9", "objective": "還元による統一と、それへの批判を説明できる", "requires": [], "status": "planned"}, {"id": "K30", "title": "還元しない統合", "chapter": "C9", "objective": "領域間理論と統合的多元主義を、還元しない統合の例として説明できる", "requires": ["K29"], "status": "planned"}, {"id": "K31", "title": "学際研究の統合手順", "chapter": "C9", "objective": "学際研究の統合の手順を説明できる", "requires": [], "status": "planned"}, {"id": "K32", "title": "認識論的流暢性と総観", "chapter": "C9", "objective": "認識論的流暢性と、セラーズの「総観」の考えを説明できる", "requires": ["K29"], "status": "planned"}, {"id": "K33", "title": "三つの問いに答える", "chapter": "C10", "objective": "各章の知見を組み合わせ、Q1〜Q3に証拠の強さを付けて答えられる", "requires": ["K07", "K11", "K15", "K18", "K22", "K24", "K28", "K30"], "status": "planned"}, {"id": "K34", "title": "可逆的統合を検証可能に", "chapter": "C10", "objective": "「可逆的統合」を検証可能な形に言い換えられる", "requires": ["K33"], "status": "planned"}, {"id": "K35", "title": "統合の進み具合を測る", "chapter": "C10", "objective": "自分の統合の進み具合を測る方法を設計できる", "requires": ["K34"], "status": "planned"}], "relations": [{"from": "K04", "to": "K23", "label": "同じ構造を現象の側から", "kind": "analogy"}, {"from": "K24", "to": "K16", "label": "暗黙から明示へと対応", "kind": "related"}, {"from": "K11", "to": "K04", "label": "熟達者の畳み方", "kind": "example_of"}, {"from": "K22", "to": "K24", "label": "古い理解は消えない", "kind": "supports"}, {"from": "K07", "to": "K30", "label": "中心のない統合", "kind": "analogy"}, {"from": "K13", "to": "K14", "label": "比較すると移る", "kind": "causes"}, {"from": "K15", "to": "K14", "label": "何を否定しないか", "kind": "contrast"}], "sources": [{"id": "S-cowan2001", "citation": "Cowan, N. (2001). The magical number 4 in short-term memory: A reconsideration of mental storage capacity. Behavioral and Brain Sciences, 24(1), 87–114.", "url": "https://doi.org/10.1017/S0140525X01003922", "access": "abstract_only", "note": "要旨と論評の要約で確認（2026-12-07）"}, {"id": "S-halford1998", "citation": "Halford, G. S., Wilson, W. H., & Phillips, S. (1998). Processing capacity defined by relational complexity. Behavioral and Brain Sciences, 21(6), 803–831.", "url": "https://doi.org/10.1017/S0140525X98001769", "access": "abstract_only", "note": "要旨で確認"}, {"id": "S-halford2005", "citation": "Halford, G. S., Baker, R., McCredden, J. E., & Bain, J. D. (2005). How many variables can humans process? Psychological Science, 16(1), 70–76.", "url": "https://doi.org/10.1111/j.0956-7976.2005.00782.x", "access": "abstract_only", "note": "要旨で確認"}, {"id": "S-miller1956", "citation": "Miller, G. A. (1956). The magical number seven, plus or minus two. Psychological Review, 63(2), 81–97.", "url": "https://doi.org/10.1037/h0043158", "access": "secondary", "note": "Cowan (2001) による紹介を通して"}, {"id": "S-polanyi1962", "citation": "Polanyi, M. (1962). Tacit knowing: Its bearing on some problems of philosophy. Reviews of Modern Physics, 34(4), 601–616.", "url": "https://doi.org/10.1103/RevModPhys.34.601", "access": "read_partial", "note": "抜粋で確認"}, {"id": "S-polanyi1966", "citation": "Polanyi, M. (1966). The logic of tacit inference. Philosophy, 41(155), 1–18.", "url": "https://doi.org/10.1017/S0031819100066110", "access": "read_partial", "note": "抜粋で確認"}, {"id": "S-tacit-ja", "citation": "マイケル・ポランニー『暗黙知の次元』高橋勇夫訳、ちくま学芸文庫、2003年", "url": null, "access": "toc_only", "note": "未読。厚木の図書館で所蔵・貸出可。7.4 の再統合の議論はこれで確かめる"}, {"id": "S-osaka", "citation": "ポランニーの暗黙知と経営学の暗黙知の違いを論じた大阪大学の論文（2026-12-07 の調査で参照）", "url": null, "access": "secondary", "note": "書誌の詳細は元の教科書の sources.json を参照"}]}</script>
+<script id="progress-seed" type="application/json">null</script>
+<script>
+"use strict";
+// ============ データ ============
+const COURSE = JSON.parse(document.getElementById("course-data").textContent);
+let SEED = null;
+try { SEED = JSON.parse(document.getElementById("progress-seed").textContent); } catch (e) { SEED = null; }
+const ITEMS = new Map(COURSE.items.map(i => [i.id, i]));
+const CARDS = new Map();
+for (const it of COURSE.items) (it.cards || []).forEach((c, k) => { c.id = c.id || `${it.id}-${k + 1}`; c.item = it.id; CARDS.set(c.id, c); });
+const CHAP = new Map((COURSE.chapters || []).map((c, i) => [c.id, { ...c, i }]));
+const KEY = "kyouzai:" + COURSE.id;
+
+function emptyProgress() { return { course: COURSE.id, course_version: COURSE.version, items: {}, cards: {}, log: [], notes: {} }; }
+let P = emptyProgress();
+let memoryOnly = false;
+function load() {
+  let saved = null;
+  try { const s = localStorage.getItem(KEY); if (s) saved = JSON.parse(s); } catch (e) { memoryOnly = true; }
+  P = saved || (SEED && SEED.course === COURSE.id ? SEED : emptyProgress());
+  for (const k of ["items", "cards", "notes"]) P[k] = P[k] || {};
+  P.log = P.log || [];
+}
+function save() {
+  P.saved = new Date().toISOString();
+  try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) { memoryOnly = true; }
+  cloud.push();
+}
+// 公開されたページでは、記録をアーティファクトのデータベースにも置く（別の端末と AI が読める）
+const cloud = {
+  db: null, uid: null, timer: null, busy: false, again: false, on: false,
+  async init() {
+    try {
+      if (!window.claude || !claude.use) return;
+      const db = await claude.use("db"); const user = await claude.use("user");
+      if (!db || !user) return;
+      this.uid = await user.id(); this.db = db;
+      const snap = await db.doc(`progress/${this.uid}`).get();
+      if (snap.exists && !(snap.metadata && snap.metadata.fromCache)) {
+        const r = snap.data();
+        if (r && r.course === COURSE.id && (!P.saved || (r.saved && r.saved > P.saved))) { P = JSON.parse(JSON.stringify(r)); P.log = P.log || []; try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} render(); }
+      }
+      this.on = true; this.push(); render();
+    } catch (e) { this.on = false; }
+  },
+  push() {
+    if (!this.on) return;
+    clearTimeout(this.timer);
+    this.timer = setTimeout(() => this.write(), 1500);
+  },
+  async write() {
+    if (this.busy) { this.again = true; return; }
+    this.busy = true;
+    try { await this.db.doc(`progress/${this.uid}`).set({ ...P, course: COURSE.id, course_version: COURSE.version, log: P.log.slice(-800) }); }
+    catch (e) { /* 書けなくても、ブラウザには残っている */ }
+    this.busy = false;
+    if (this.again) { this.again = false; this.write(); }
+  },
+};
+
+// ============ FSRS（FSRS-5 の公開式・既定の重み。簡易実装） ============
+const W = [0.40255, 1.18385, 3.173, 15.69105, 7.1949, 0.5345, 1.4604, 0.0046, 1.54575, 0.1192, 1.01925, 1.9395, 0.11, 0.29605, 2.2698, 0.2315, 2.9898, 0.51655, 0.6621];
+const DECAY = -0.5, FACTOR = 19 / 81, RETAIN = 0.9, DAY = 864e5;
+const clampD = d => Math.min(10, Math.max(1, d));
+const R = (t, S) => Math.pow(1 + FACTOR * t / S, DECAY);
+const ivl = S => Math.max(1, Math.round(S / FACTOR * (Math.pow(RETAIN, 1 / DECAY) - 1)));
+const D0 = g => clampD(W[4] - Math.exp(W[5] * (g - 1)) + 1);
+function nextState(st, g, now) {
+  if (!st || !st.S) return { S: Math.max(0.1, W[g - 1]), D: D0(g), reps: 1, lapses: g === 1 ? 1 : 0 };
+  const t = Math.max(0, (now - Date.parse(st.last)) / DAY);
+  const r = R(t, st.S);
+  let D = st.D + (-W[6] * (g - 3)) * (10 - st.D) / 9;
+  D = clampD(W[7] * D0(4) + (1 - W[7]) * D);
+  let S;
+  if (t < 1) S = st.S * Math.exp(W[17] * (g - 3 + W[18]));
+  else if (g === 1) S = Math.min(st.S, W[11] * Math.pow(st.D, -W[12]) * (Math.pow(st.S + 1, W[13]) - 1) * Math.exp(W[14] * (1 - r)));
+  else S = st.S * (1 + Math.exp(W[8]) * (11 - st.D) * Math.pow(st.S, -W[9]) * (Math.exp(W[10] * (1 - r)) - 1) * (g === 2 ? W[15] : 1) * (g === 4 ? W[16] : 1));
+  return { S: Math.max(0.1, S), D, reps: (st.reps || 0) + 1, lapses: (st.lapses || 0) + (g === 1 ? 1 : 0) };
+}
+function apply(cardId, g, kind) {
+  const now = Date.now();
+  const st = P.cards[cardId];
+  const r = st && st.S ? R(Math.max(0, (now - Date.parse(st.last)) / DAY), st.S) : null;
+  const n = nextState(st, g, now);
+  const iso = new Date(now).toISOString();
+  P.cards[cardId] = { ...st, ...n, last: iso, due: new Date(now + (g === 1 ? 10 * 60e3 : ivl(n.S) * DAY)).toISOString(), credit: st?.credit || 0 };
+  P.log.push({ t: iso, card: cardId, item: CARDS.get(cardId).item, g, R: r == null ? null : +r.toFixed(3), kind });
+  if (kind === "review" && g >= 3) implicitCredit(CARDS.get(cardId).item, now);
+  save();
+}
+// 階層的な暗黙の復習（Math Academy の FIRe に着想を得た簡易版）：上位項目の正解は、前提の項目の復習として割り引いて数える
+function implicitCredit(itemId, now) {
+  const seen = new Map();
+  const walk = (id, w) => { for (const p of ITEMS.get(id)?.requires || []) { if (w > (seen.get(p) || 0)) { seen.set(p, w); walk(p, w / 2); } } };
+  walk(itemId, 0.5);
+  for (const [pid, w] of seen) for (const c of ITEMS.get(pid)?.cards || []) {
+    const st = P.cards[c.id];
+    if (!st || !st.S) continue;
+    const t = Math.max(0, (now - Date.parse(st.last)) / DAY);
+    if (t < 1 || R(t, st.S) > 0.97) continue;
+    const good = nextState(st, 3, now).S;
+    const S = st.S + w * (good - st.S);
+    P.cards[c.id] = { ...st, S, last: new Date(now).toISOString(), due: new Date(now + ivl(S) * DAY).toISOString(), credit: +((st.credit || 0) + w).toFixed(2) };
+  }
+}
+const isDue = (id, now = Date.now()) => P.cards[id] && Date.parse(P.cards[id].due) <= now;
+const state = id => P.items[id]?.state || "new";
+const planned = id => ITEMS.get(id)?.status === "planned";
+const learnable = id => !planned(id) && state(id) !== "learned" && (ITEMS.get(id).requires || []).every(r => state(r) === "learned");
+function dueCards() {
+  const ids = [...CARDS.keys()].filter(id => state(CARDS.get(id).item) === "learned" && isDue(id));
+  // 交互に出す：同じ項目を続けない
+  ids.sort((a, b) => Date.parse(P.cards[a].due) - Date.parse(P.cards[b].due));
+  const out = [];
+  while (ids.length) {
+    const k = ids.findIndex(id => !out.length || CARDS.get(id).item !== CARDS.get(out[out.length - 1]).item);
+    out.push(ids.splice(k < 0 ? 0 : k, 1)[0]);
+  }
+  return out;
+}
+
+// ============ 小道具 ============
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+function md(s) {
+  const inline = t => esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`(.+?)`/g, "<code>$1</code>");
+  return String(s || "").split(/\n{2,}/).map(par => {
+    const lines = par.split("\n");
+    if (lines.every(l => /^\s*[-・]\s+/.test(l))) return "<ul>" + lines.map(l => "<li>" + inline(l.replace(/^\s*[-・]\s+/, "")) + "</li>").join("") + "</ul>";
+    return "<p>" + lines.map(inline).join("<br>") + "</p>";
+  }).join("");
+}
+function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove("on"), 1800); }
+const fmtDays = d => d < 1 ? "10分" : d < 30 ? `${d}日` : d < 365 ? `${Math.round(d / 30)}か月` : `${(d / 365).toFixed(1)}年`;
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+// ============ 図解（ChatGPT 風の、カードと色帯の図） ============
+const PAL = [
+  { f: "#e8effc", s: "#3b6fd8", t: "#1f4aa8" }, { f: "#e4f5ec", s: "#2f9e6e", t: "#1d6e4b" }, { f: "#fcefe1", s: "#d9822b", t: "#9a5512" },
+  { f: "#efeafb", s: "#7a5bd1", t: "#5537a8" }, { f: "#fbe7ea", s: "#d1495b", t: "#9b2335" }, { f: "#e3f4f6", s: "#2a98a8", t: "#176b77" },
+];
+const FONT = `"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI",sans-serif`;
+let mctx;
+function tw(s, px, bold) { mctx = mctx || document.createElement("canvas").getContext("2d"); mctx.font = `${bold ? "700 " : ""}${px}px ${FONT}`; return mctx.measureText(s).width; }
+function wrapText(s, max, px, bold) {
+  const out = [];
+  for (const para of String(s).split(/\\n|\n/)) {
+    let line = "";
+    for (const ch of para.match(/[A-Za-z0-9'’.,:;%()\-_/+]+\s*|./gu) || [""]) {
+      if (line && tw(line + ch, px, bold) > max) { out.push(line.trim()); line = ch.trimStart(); } else line += ch;
+    }
+    out.push(line.trim());
+  }
+  for (let i = 1; i < out.length; i++) while (out[i] && /^[)）」』、。，．,.!?！？ー・：:]/.test(out[i])) { out[i - 1] += out[i][0]; out[i] = out[i].slice(1); }
+  return out.filter((l, i) => l || i === 0);
+}
+const r1 = n => Math.round(n * 10) / 10;
+function tspans(lines, x, y, px, opt = {}) {
+  return lines.map((l, i) => `<text x="${r1(x)}" y="${r1(y + i * px * 1.4 + px)}" font-size="${px}" text-anchor="${opt.anchor || "middle"}" fill="${opt.fill || "#1d2433"}"${opt.bold ? ' font-weight="700"' : ""}>${esc(l)}</text>`).join("");
+}
+let svgSeq = 0;
+function svgWrap(body, w, h, title, note) {
+  // 図ごとに矢印と影の ID を分ける（同じ ID だと、隠れた図の定義が使われて描けなくなる）
+  const u = "d" + (++svgSeq);
+  body = body.replace(/url\(#(ah|sh)\)/g, `url(#$1${u})`);
+  const pad = 20, th = title ? 40 : 0, nh = note ? 24 : 0;
+  const W2 = Math.ceil(w + pad * 2), H2 = Math.ceil(h + pad * 2 + th + nh);
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W2} ${H2}" width="${W2}" font-family='${FONT}'>
+<defs><marker id="ah${u}" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 z" fill="#7d8799"/></marker>
+<filter id="sh${u}" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#1d2433" flood-opacity=".10"/></filter></defs>
+<rect width="${W2}" height="${H2}" rx="14" fill="#fff"/>
+${title ? `<text x="${W2 / 2}" y="${pad + 20}" text-anchor="middle" font-size="19" font-weight="700" fill="#1d2433">${esc(title)}</text>` : ""}
+<g transform="translate(${pad},${pad + th})">${body}</g>
+${note ? `<text x="${pad}" y="${H2 - pad + 4}" font-size="12" fill="#5b6476">${esc(note)}</text>` : ""}</svg>`;
+}
+function nodeBox(label, maxW, pal, opt = {}) {
+  const emph = /^\*.+\*$/.test(label);
+  const text = emph ? label.slice(1, -1) : label;
+  const px = opt.px || 15;
+  const lines = wrapText(text, maxW, px, emph);
+  const w = Math.max(70, ...lines.map(l => tw(l, px, emph))) + 30;
+  const h = lines.length * px * 1.4 + 22;
+  return { label: text, lines, w, h, emph, pal: emph ? PAL[2] : pal, px };
+}
+function drawNode(b, cx, cy) {
+  const x = cx - b.w / 2, y = cy - b.h / 2;
+  return `<g filter="url(#sh)"><rect x="${r1(x)}" y="${r1(y)}" width="${r1(b.w)}" height="${r1(b.h)}" rx="12" fill="${b.pal.f}" stroke="${b.pal.s}" stroke-width="${b.emph ? 2.4 : 1.4}"/></g>
+<rect x="${r1(x)}" y="${r1(y + 8)}" width="4" height="${r1(b.h - 16)}" rx="2" fill="${b.pal.s}"/>` + tspans(b.lines, cx + 2, y + 11, b.px, { bold: b.emph, fill: b.emph ? b.pal.t : "#1d2433" });
+}
+const lines = t => String(t || "").split("\n").map(s => s.trim()).filter(s => s && !s.startsWith("#"));
+
+function parseFlow(text) {
+  const nodes = [], edges = [];
+  const add = n => { if (n && !nodes.includes(n)) nodes.push(n); return n; };
+  for (const l of lines(text)) {
+    const parts = l.split(/\s*(<->|↔|->|→|\s--\s)\s*/);
+    if (parts.length === 1) { add(l); continue; }
+    let label;
+    const last = parts[parts.length - 1];
+    const m = /^(.*?)\s+[:：]\s*(.+)$/.exec(last) || /^(.*?)[：]\s*(.+)$/.exec(last);
+    if (m) { parts[parts.length - 1] = m[1].trim(); label = m[2].trim(); }
+    for (let i = 1; i < parts.length; i += 2) {
+      const op = parts[i].trim(), a = add(parts[i - 1].trim()), b = add((parts[i + 1] || "").trim());
+      if (a && b) edges.push({ a, b, label: i === parts.length - 2 ? label : undefined, head: op === "<->" || op === "↔" ? "both" : op === "--" ? "none" : "end" });
+    }
+  }
+  if (!edges.length) for (let i = 1; i < nodes.length; i++) edges.push({ a: nodes[i - 1], b: nodes[i], head: "end" });
+  return { nodes, edges };
+}
+// 層状の配置：最長経路で段を決め、重心法で並べ替える
+function layered(ids, edges, dir, sizeOf, gapMain, gapCross) {
+  const rank = new Map(ids.map(i => [i, 0]));
+  for (let k = 0; k < ids.length; k++) for (const e of edges) if (e.a !== e.b && rank.get(e.b) < rank.get(e.a) + 1 && rank.get(e.a) + 1 < ids.length) rank.set(e.b, rank.get(e.a) + 1);
+  const layers = [];
+  for (const i of ids) (layers[rank.get(i)] = layers[rank.get(i)] || []).push(i);
+  const pos = new Map();
+  const order = () => layers.forEach(L => L.forEach((id, k) => pos.set(id, k)));
+  order();
+  for (let it = 0; it < 4; it++) {
+    for (const L of layers) {
+      const bc = id => { const ns = edges.filter(e => e.b === id && pos.has(e.a)).map(e => pos.get(e.a)).concat(edges.filter(e => e.a === id).map(e => pos.get(e.b))); return ns.length ? ns.reduce((a, b) => a + b, 0) / ns.length : pos.get(id); };
+      L.sort((x, y) => bc(x) - bc(y));
+    }
+    order();
+  }
+  const LR = dir === "LR";
+  const main = id => LR ? sizeOf(id).w : sizeOf(id).h, cross = id => LR ? sizeOf(id).h : sizeOf(id).w;
+  const crossLen = L => L.reduce((a, id) => a + cross(id), 0) + gapCross * (L.length - 1);
+  const maxCross = Math.max(...layers.map(crossLen));
+  const xy = new Map();
+  let at = 0;
+  for (const L of layers) {
+    const m = Math.max(...L.map(main));
+    let c = (maxCross - crossLen(L)) / 2;
+    for (const id of L) { const cc = c + cross(id) / 2; xy.set(id, LR ? { x: at + m / 2, y: cc } : { x: cc, y: at + m / 2 }); c += cross(id) + gapCross; }
+    at += m + gapMain;
+  }
+  return { xy, w: LR ? at - gapMain : maxCross, h: LR ? maxCross : at - gapMain };
+}
+function edgePath(p, q, bp, bq, dir) {
+  if (dir === "LR") {
+    const x0 = p.x + bp.w / 2, x1 = q.x - bq.w / 2 - 2, mx = (x0 + x1) / 2;
+    return `M${r1(x0)},${r1(p.y)} C${r1(mx)},${r1(p.y)} ${r1(mx)},${r1(q.y)} ${r1(x1)},${r1(q.y)}`;
+  }
+  const down = q.y >= p.y;
+  const y0 = p.y + (down ? bp.h / 2 : -bp.h / 2), y1 = q.y + (down ? -bq.h / 2 - 2 : bq.h / 2 + 2), my = (y0 + y1) / 2;
+  return `M${r1(p.x)},${r1(y0)} C${r1(p.x)},${r1(my)} ${r1(q.x)},${r1(my)} ${r1(q.x)},${r1(y1)}`;
+}
+const DIAG = {
+  flow(d) {
+    const dir = d.direction || "TB";
+    const { nodes, edges } = parseFlow(d.text);
+    const box = new Map(nodes.map((n, i) => [n, nodeBox(n, dir === "LR" ? 170 : 200, PAL[0])]));
+    const L = layered(nodes, edges, dir, id => box.get(id), dir === "LR" ? 80 : 64, dir === "LR" ? 22 : 30);
+    let s = "";
+    for (const e of edges) {
+      const p = L.xy.get(e.a), q = L.xy.get(e.b);
+      const ms = e.head === "both" ? ' marker-start="url(#ah)" marker-end="url(#ah)"' : e.head === "end" ? ' marker-end="url(#ah)"' : "";
+      s += `<path d="${edgePath(p, q, box.get(e.a), box.get(e.b), dir)}" fill="none" stroke="#7d8799" stroke-width="1.8"${ms}/>`;
+      if (e.label) { const mx = (p.x + q.x) / 2, my = (p.y + q.y) / 2, w = tw(e.label, 13) + 14; s += `<rect x="${r1(mx - w / 2)}" y="${r1(my - 12)}" width="${r1(w)}" height="24" rx="12" fill="#fff" stroke="#e3e7ef"/>` + tspans([e.label], mx, my - 10, 13, { fill: "#5b6476" }); }
+    }
+    for (const n of nodes) { const p = L.xy.get(n); s += drawNode(box.get(n), p.x, p.y); }
+    return [s, L.w, L.h];
+  },
+  tree(d) {
+    const dir = d.direction || "LR";
+    const items = [], edges = [], stack = [];
+    for (const raw of String(d.text).split("\n")) {
+      if (!raw.trim() || raw.trim().startsWith("#")) continue;
+      const ind = /^[\s　]*/.exec(raw)[0].replace(/\t/g, "    ").replace(/　/g, "  ").length;
+      const id = items.push(raw.trim().replace(/^[-*・]\s+/, "")) - 1;
+      while (stack.length && stack[stack.length - 1].d >= ind) stack.pop();
+      if (stack.length) edges.push([stack[stack.length - 1].i, id]);
+      stack.push({ d: ind, i: id });
+    }
+    const kids = items.map(() => []), depth = items.map(() => 0), hasP = new Set();
+    edges.forEach(([a, b]) => { kids[a].push(b); hasP.add(b); });
+    const roots = items.map((_, i) => i).filter(i => !hasP.has(i));
+    const setD = (i, k) => { depth[i] = k; kids[i].forEach(c => setD(c, k + 1)); };
+    roots.forEach(i => setD(i, 0));
+    // 根の子ごとに色を変える（枝の色分け）
+    const branch = items.map(() => 0);
+    roots.forEach(r => kids[r].forEach((c, k) => { const paint = i => { branch[i] = k % PAL.length; kids[i].forEach(paint); }; paint(c); }));
+    const box = items.map((t, i) => { const b = nodeBox(depth[i] === 0 ? `*${t}*` : t, dir === "LR" ? 190 : 140, PAL[branch[i]], { px: depth[i] === 0 ? 16 : 15 }); return b; });
+    const LR = dir === "LR", main = b => LR ? b.w : b.h, cross = b => LR ? b.h : b.w;
+    const lv = Math.max(...depth) + 1, size = [];
+    for (let k = 0; k < lv; k++) size[k] = Math.max(...box.filter((_, i) => depth[i] === k).map(main));
+    const at = []; let acc = 0;
+    for (let k = 0; k < lv; k++) { at[k] = acc + size[k] / 2; acc += size[k] + (LR ? 56 : 48); }
+    const pos = []; let next = 0; const g = LR ? 12 : 20;
+    const place = i => { let c; if (!kids[i].length) { c = next + cross(box[i]) / 2; next += cross(box[i]) + g; } else { const cs = kids[i].map(place); c = (cs[0] + cs[cs.length - 1]) / 2; next = Math.max(next, c + cross(box[i]) / 2 + g); } pos[i] = LR ? { x: at[depth[i]], y: c } : { x: c, y: at[depth[i]] }; return c; };
+    roots.forEach(i => { place(i); next += g; });
+    let s = "";
+    for (const [a, b] of edges) {
+      const p = pos[a], q = pos[b], col = box[b].pal.s;
+      if (LR) { const x0 = p.x + box[a].w / 2, x1 = q.x - box[b].w / 2, xm = x0 + Math.min(26, (x1 - x0) / 2); s += `<path d="M${r1(x0)},${r1(p.y)} H${r1(xm - 8)} Q${r1(xm)},${r1(p.y)} ${r1(xm)},${r1(p.y + Math.sign(q.y - p.y) * 8)} V${r1(q.y - Math.sign(q.y - p.y) * 8)} Q${r1(xm)},${r1(q.y)} ${r1(xm + 8)},${r1(q.y)} H${r1(x1)}" fill="none" stroke="${col}" stroke-width="2" opacity=".7"/>`; }
+      else { const y0 = p.y + box[a].h / 2, y1 = q.y - box[b].h / 2, ym = (y0 + y1) / 2; s += `<path d="M${r1(p.x)},${r1(y0)} V${r1(ym)} H${r1(q.x)} V${r1(y1)}" fill="none" stroke="${col}" stroke-width="2" opacity=".7"/>`; }
+    }
+    items.forEach((_, i) => s += drawNode(box[i], pos[i].x, pos[i].y));
+    const total = Math.max(0, next - 2 * g);
+    return [s, LR ? acc - 56 : total, LR ? total : acc - 48];
+  },
+  cycle(d) {
+    let center = ""; const steps = [];
+    for (const l of lines(d.text)) { const m = /^(中心|center)\s*[:：]\s*(.+)$/i.exec(l); if (m) center = m[2]; else steps.push(l.replace(/^\d+[.)．]\s*/, "")); }
+    const n = Math.max(1, steps.length);
+    const bx = steps.map((t, i) => nodeBox(t, 150, PAL[i % PAL.length]));
+    const mw = Math.max(90, ...bx.map(b => b.w)), mh = Math.max(44, ...bx.map(b => b.h));
+    const Rr = Math.max(130, n * (Math.hypot(mw, mh) + 40) / (2 * Math.PI));
+    const cx = Rr + mw / 2, cy = Rr + mh / 2;
+    let s = `<circle cx="${r1(cx)}" cy="${r1(cy)}" r="${r1(Rr)}" fill="none" stroke="#e3e7ef" stroke-width="10"/>`;
+    for (let i = 0; i < n && n > 1; i++) {
+      const half = b => (Math.hypot(b.w, b.h) / 2 + 10) / Rr;
+      const lim = Math.PI / n - 0.06;
+      const a0 = 2 * Math.PI * i / n + Math.min(half(bx[i]), lim), a1 = 2 * Math.PI * (i + 1) / n - Math.min(half(bx[(i + 1) % n]), lim);
+      const p0 = [cx + Rr * Math.sin(a0), cy - Rr * Math.cos(a0)], p1 = [cx + Rr * Math.sin(a1), cy - Rr * Math.cos(a1)];
+      s += `<path d="M${r1(p0[0])},${r1(p0[1])} A${r1(Rr)},${r1(Rr)} 0 0 1 ${r1(p1[0])},${r1(p1[1])}" fill="none" stroke="${bx[i].pal.s}" stroke-width="2.4" marker-end="url(#ah)"/>`;
+    }
+    if (center) { const ls = wrapText(center, Rr, 18, true); s += `<circle cx="${r1(cx)}" cy="${r1(cy)}" r="${r1(Math.min(Rr * .55, 70))}" fill="#f6f7fb"/>` + tspans(ls, cx, cy - ls.length * 18 * 1.4 / 2, 18, { bold: true }); }
+    bx.forEach((b, i) => { const a = 2 * Math.PI * i / n; s += drawNode(b, cx + Rr * Math.sin(a), cy - Rr * Math.cos(a)); s += `<circle cx="${r1(cx + Rr * Math.sin(a) - b.w / 2 + 2)}" cy="${r1(cy - Rr * Math.cos(a) - b.h / 2 + 2)}" r="11" fill="${b.pal.s}"/>` + tspans([String(i + 1)], cx + Rr * Math.sin(a) - b.w / 2 + 2, cy - Rr * Math.cos(a) - b.h / 2 - 8, 12, { fill: "#fff", bold: true }); });
+    return [s, cx * 2, cy * 2];
+  },
+  steps(d) {
+    const st = lines(d.text).map(l => { const m = /^([^:：]{1,24})[:：]\s*(.+)$/.exec(l); return m ? { h: m[1], b: m[2] } : { h: l, b: "" }; });
+    const cw = 170, gap = 34;
+    const cards = st.map((x, i) => { const hl = wrapText(x.h, cw - 24, 15, true), bl = x.b ? wrapText(x.b, cw - 24, 13) : []; return { ...x, hl, bl, h: 46 + hl.length * 21 + bl.length * 18 + (bl.length ? 8 : 0), pal: PAL[i % PAL.length] }; });
+    const H = Math.max(...cards.map(c => c.h));
+    let s = "";
+    cards.forEach((c, i) => {
+      const x = i * (cw + gap);
+      s += `<g filter="url(#sh)"><rect x="${x}" y="0" width="${cw}" height="${H}" rx="14" fill="#fff" stroke="${c.pal.s}" stroke-width="1.4"/></g><rect x="${x}" y="0" width="${cw}" height="34" rx="14" fill="${c.pal.f}"/><rect x="${x}" y="20" width="${cw}" height="14" fill="${c.pal.f}"/>`;
+      s += `<circle cx="${x + 20}" cy="17" r="11" fill="${c.pal.s}"/>` + tspans([String(i + 1)], x + 20, 7, 12, { fill: "#fff", bold: true }) + tspans([`STEP ${i + 1}`], x + 38, 7, 12, { anchor: "start", fill: c.pal.t, bold: true });
+      s += tspans(c.hl, x + 12, 42, 15, { anchor: "start", bold: true }) + tspans(c.bl, x + 12, 46 + c.hl.length * 21, 13, { anchor: "start", fill: "#5b6476" });
+      if (i < cards.length - 1) s += `<path d="M${x + cw + 6},${H / 2} L${x + cw + gap - 6},${H / 2}" stroke="#7d8799" stroke-width="2" marker-end="url(#ah)"/>`;
+    });
+    return [s, cards.length * (cw + gap) - gap, H];
+  },
+  table(d) {
+    const rows = lines(d.text).filter(l => !/^\|?\s*:?-{2,}/.test(l)).map(l => l.replace(/^\||\|$/g, "").split("|").map(c => c.trim()));
+    const nc = Math.max(1, ...rows.map(r => r.length)), maxc = nc <= 2 ? 300 : nc <= 4 ? 200 : 150;
+    const cells = rows.map((r, ri) => Array.from({ length: nc }, (_, ci) => wrapText(r[ci] || "", maxc, 15, ri === 0 || ci === 0)));
+    const cw = Array.from({ length: nc }, (_, ci) => Math.max(60, ...cells.map((r, ri) => Math.max(...r[ci].map(l => tw(l, 15, ri === 0 || ci === 0))))) + 26);
+    const rh = cells.map(r => Math.max(...r.map(c => c.length)) * 21 + 18);
+    const Wt = cw.reduce((a, b) => a + b, 0), Ht = rh.reduce((a, b) => a + b, 0);
+    let s = `<g filter="url(#sh)"><rect width="${Wt}" height="${Ht}" rx="12" fill="#fff" stroke="#d5dbe6"/></g>`, y = 0;
+    cells.forEach((r, ri) => {
+      if (ri === 0) s += `<path d="M0,12 Q0,0 12,0 H${Wt - 12} Q${Wt},0 ${Wt},12 V${rh[0]} H0 Z" fill="${PAL[0].f}"/>`;
+      let x = 0;
+      r.forEach((c, ci) => { if (ri > 0 && ci === 0) s += `<rect x="0" y="${y}" width="${cw[0]}" height="${rh[ri]}" fill="#f6f7fb"/>`; s += tspans(c, x + 13, y + 7, 15, { anchor: "start", bold: ri === 0 || ci === 0, fill: ri === 0 ? PAL[0].t : "#1d2433" }); x += cw[ci]; });
+      y += rh[ri];
+      if (ri < cells.length - 1) s += `<line x1="0" y1="${y}" x2="${Wt}" y2="${y}" stroke="#e3e7ef"/>`;
+    });
+    let x = 0; for (let ci = 0; ci < nc - 1; ci++) { x += cw[ci]; s += `<line x1="${x}" y1="0" x2="${x}" y2="${Ht}" stroke="#e3e7ef"/>`; }
+    return [s, Wt, Ht];
+  },
+  matrix(d) {
+    let xa = ["", ""], ya = ["", ""]; const q = {};
+    for (const l of lines(d.text)) {
+      const m = /^([^:：]+)[:：]\s*(.*)$/.exec(l); if (!m) continue;
+      const k = m[1].trim(), v = m[2].trim();
+      if (/^x$/i.test(k)) xa = v.split("|").map(s => s.trim()); else if (/^y$/i.test(k)) ya = v.split("|").map(s => s.trim());
+      else q[{ 左上: "tl", 右上: "tr", 左下: "bl", 右下: "br" }[k] || k] = v;
+    }
+    const S = 210, off = 30;
+    let s = "";
+    [["tl", 0, 0, 0], ["tr", 1, 0, 1], ["bl", 0, 1, 2], ["br", 1, 1, 3]].forEach(([k, cx, cy, pi]) => {
+      const x = off + cx * (S + 10), y = cy * (S + 10), p = PAL[pi];
+      s += `<rect x="${x}" y="${y}" width="${S}" height="${S}" rx="14" fill="${p.f}" stroke="${p.s}" stroke-width="1.2"/>`;
+      const ls = wrapText(q[k] || "", S - 30, 15, false);
+      s += tspans(ls, x + S / 2, y + S / 2 - ls.length * 21 / 2 - 4, 15, { fill: p.t, bold: true });
+    });
+    const tot = off + 2 * S + 10;
+    s += `<path d="M${off},${tot + 14} H${tot}" stroke="#7d8799" stroke-width="1.6" marker-end="url(#ah)"/>` + tspans([xa[0] || ""], off, tot + 18, 13, { anchor: "start", fill: "#5b6476" }) + tspans([xa[1] || ""], tot, tot + 18, 13, { anchor: "end", fill: "#5b6476" });
+    s += `<path d="M14,${2 * S + 10} V0" stroke="#7d8799" stroke-width="1.6" marker-end="url(#ah)"/>`;
+    s += `<text transform="translate(8,${2 * S + 10}) rotate(-90)" font-size="13" fill="#5b6476">${esc(ya[0] || "")}</text><text transform="translate(8,0) rotate(-90)" font-size="13" fill="#5b6476" text-anchor="end">${esc(ya[1] || "")}</text>`;
+    return [s, tot, tot + 40];
+  },
+  venn(d) {
+    const sets = [], items = new Map();
+    for (const l of lines(d.text)) {
+      const m = /^([^:：]+)[:：]\s*(.*)$/.exec(l); const keys = (m ? m[1] : l).split("&").map(s => s.trim()).filter(Boolean);
+      keys.forEach(k => sets.includes(k) || sets.push(k));
+      const id = keys.slice().sort((a, b) => sets.indexOf(a) - sets.indexOf(b)).join("&");
+      items.set(id, [...(items.get(id) || []), ...(m ? m[2].split(/[,、，]/).map(s => s.trim()).filter(Boolean) : [])]);
+    }
+    const S3 = sets.slice(0, 3), Rv = 140;
+    const C = S3.length === 3 ? [[Rv + 10, Rv + 36], [Rv * 2.1 + 10, Rv + 36], [Rv * 1.55 + 10, Rv * 1.95 + 36]] : [[Rv + 10, Rv + 36], [Rv * 2.2 + 10, Rv + 36]];
+    const Wv = (S3.length === 3 ? Rv * 3.1 : Rv * 3.2) + 20, Hv = S3.length === 3 ? Rv * 2.95 + 50 : Rv * 2 + 50;
+    let s = "";
+    S3.forEach((k, i) => { s += `<circle cx="${C[i][0]}" cy="${C[i][1]}" r="${Rv}" fill="${PAL[i].s}" fill-opacity=".13" stroke="${PAL[i].s}" stroke-width="2"/>`; const ly = S3.length === 3 && i === 2 ? C[i][1] + Rv + 8 : C[i][1] - Rv - 30; s += tspans([k], C[i][0], ly, 16, { bold: true, fill: PAL[i].t }); });
+    const all = [C.reduce((a, c) => a + c[0], 0) / C.length, C.reduce((a, c) => a + c[1], 0) / C.length];
+    for (const [id, list] of items) {
+      if (!list.length) continue;
+      const idx = id.split("&").map(k => S3.indexOf(k)).filter(i => i >= 0); if (!idx.length) continue;
+      const p = [idx.reduce((a, i) => a + C[i][0], 0) / idx.length, idx.reduce((a, i) => a + C[i][1], 0) / idx.length];
+      const k = idx.length === S3.length ? -1 : idx.length === 1 ? 0.6 : S3.length === 3 ? 0.5 : 0;
+      const c = k < 0 ? all : [p[0] + (p[0] - all[0]) * k, p[1] + (p[1] - all[1]) * k];
+      const ls = list.flatMap(t => wrapText(t, idx.length > 1 ? 86 : 120, 14));
+      s += tspans(ls, c[0], c[1] - ls.length * 19.6 / 2, 14);
+    }
+    return [s, Wv, Hv];
+  },
+  timeline(d) {
+    const ev = lines(d.text).map(l => { const m = /^([^:：]{1,20})[:：]\s*(.+)$/.exec(l); return m ? { t: m[1], e: m[2] } : { t: "", e: l }; });
+    const gap = 150, y0 = 60;
+    let s = `<line x1="${gap / 2 - 20}" y1="${y0}" x2="${(ev.length - 1) * gap + gap / 2 + 20}" y2="${y0}" stroke="#c9d1df" stroke-width="3" stroke-linecap="round"/>`;
+    let H = 0;
+    ev.forEach((x, i) => {
+      const cx = gap / 2 + i * gap, p = PAL[i % PAL.length], up = i % 2 === 0;
+      const ls = wrapText(x.e, gap - 14, 14);
+      const bh = ls.length * 19.6 + 16, by = up ? y0 - 24 - bh : y0 + 24;
+      s += `<circle cx="${cx}" cy="${y0}" r="8" fill="${p.s}"/>` + tspans([x.t], cx, up ? y0 + 8 : y0 - 30, 13, { bold: true, fill: p.t });
+      s += `<rect x="${cx - (gap - 10) / 2}" y="${by}" width="${gap - 10}" height="${bh}" rx="10" fill="${p.f}"/>` + tspans(ls, cx, by + 5, 14);
+      H = Math.max(H, y0 + 24 + bh);
+    });
+    const top = Math.min(0, ...ev.map((x, i) => i % 2 === 0 ? y0 - 24 - (wrapText(x.e, gap - 14, 14).length * 19.6 + 16) : 0));
+    return [`<g transform="translate(0,${-top})">${s}</g>`, ev.length * gap, H - top];
+  },
+  bars(d) {
+    const rows = lines(d.text).map(l => /^([^:：]+)[:：]\s*(-?[\d.,]+)\s*(.*)$/.exec(l)).filter(Boolean).map(m => ({ l: m[1].trim(), v: +m[2].replace(/,/g, ""), u: m[3].trim() }));
+    const lw = Math.max(40, ...rows.map(r => tw(r.l, 15))) + 14, max = Math.max(1e-9, ...rows.map(r => Math.abs(r.v))), BW = 340;
+    let s = "";
+    rows.forEach((r, i) => { const y = i * 38, w = Math.abs(r.v) / max * BW; s += tspans([r.l], lw - 10, y + 5, 15, { anchor: "end" }) + `<rect x="${lw}" y="${y + 6}" width="${Math.max(3, w)}" height="24" rx="6" fill="${PAL[0].s}"/>` + tspans([`${r.v}${r.u ? " " + r.u : ""}`], lw + w + 8, y + 7, 13, { anchor: "start", fill: "#5b6476" }); });
+    return [s, lw + BW + 90, rows.length * 38];
+  },
+};
+function guessKind(t) {
+  const ls = lines(t);
+  if (ls.some(l => /->|→|<->|↔|\s--\s/.test(l))) return "flow";
+  if (ls.filter(l => l.includes("|")).length >= 2) return "table";
+  if (ls.some(l => /^(\s|　)+\S/.test(l))) return "tree";
+  return "steps";
+}
+function renderDiagram(d) {
+  const kind = DIAG[d.kind] ? d.kind : guessKind(d.text);
+  try { const [body, w, h] = DIAG[kind](d); return svgWrap(body, w, h, d.title, d.note); }
+  catch (e) { return `<pre>${esc(d.text)}</pre>`; }
+}
+
+// ============ 画面 ============
+let view = "map", current = null;
+function go(v, arg) { view = v; current = arg ?? current; render(); window.scrollTo(0, 0); }
+function render() {
+  $("#brand").innerHTML = `${esc(COURSE.title)}<small>${esc(COURSE.goal || "")}</small>`;
+  document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.v === view));
+  const n = dueCards().length; $("#dueBadge").textContent = n || ""; $("#dueBadge").style.display = n ? "" : "none";
+  ({ map: viewMap, learn: viewLearn, review: viewReview, stats: viewStats, data: viewData })[view]();
+}
+document.getElementById("nav").addEventListener("click", e => { const b = e.target.closest("button"); if (b) go(b.dataset.v, b.dataset.v === "learn" ? null : current); });
+
+// ---- 地図 ----
+function depthOf() {
+  const d = new Map(); const f = id => { if (d.has(id)) return d.get(id); d.set(id, 0); const v = Math.max(-1, ...(ITEMS.get(id).requires || []).filter(r => ITEMS.has(r)).map(f)) + 1; d.set(id, v); return v; };
+  COURSE.items.forEach(i => f(i.id)); return d;
+}
+function viewMap() {
+  const ids = COURSE.items.map(i => i.id);
+  const edges = COURSE.items.flatMap(i => (i.requires || []).filter(r => ITEMS.has(r)).map(r => ({ a: r, b: i.id })));
+  const size = new Map(ids.map(id => { const ls = wrapText(ITEMS.get(id).title, 140, 14, true); return [id, { w: 168, h: ls.length * 19.6 + 30, ls }]; }));
+  // 章ごとに固まりを作り（章の中は前提で段に並べる）、固まりを章の順に格子に並べる
+  const chapters = [...CHAP.keys()].filter(c => ids.some(id => ITEMS.get(id).chapter === c));
+  const orphan = ids.filter(id => !CHAP.has(ITEMS.get(id).chapter));
+  if (orphan.length) chapters.push("");
+  const PADC = 18, HEAD = 30, GAPC = 34;
+  const blocks = chapters.map(cid => {
+    const mem = cid === "" ? orphan : ids.filter(id => ITEMS.get(id).chapter === cid);
+    const inner = edges.filter(e => mem.includes(e.a) && mem.includes(e.b));
+    const l = layered(mem, inner, "TB", id => size.get(id), 46, 18);
+    return { cid, mem, l, w: Math.max(l.w, 150) + PADC * 2, h: l.h + PADC * 2 + HEAD };
+  });
+  // 画面の横長に合わせて、一段の幅を決める
+  const area = blocks.reduce((a, b) => a + (b.w + GAPC) * (b.h + GAPC), 0);
+  const maxRow = Math.max(...blocks.map(b => b.w), Math.sqrt(area * 2.2));
+  const L = { xy: new Map(), w: 0, h: 0 };
+  let x = 0, y = 0, rowH = 0;
+  for (const bl of blocks) {
+    if (x > 0 && x + bl.w > maxRow) { x = 0; y += rowH + GAPC; rowH = 0; }
+    bl.x = x; bl.y = y;
+    const off = (bl.w - PADC * 2 - bl.l.w) / 2;
+    for (const [id, p] of bl.l.xy) L.xy.set(id, { x: x + PADC + off + p.x, y: y + HEAD + PADC + p.y });
+    x += bl.w + GAPC; rowH = Math.max(rowH, bl.h); L.w = Math.max(L.w, x - GAPC);
+  }
+  L.h = y + rowH;
+  const col = id => { const s = state(id); if (s === "learned") return (ITEMS.get(id).cards || []).some(c => isDue(c.id)) ? ["#fcefe1", "#d9822b"] : ["#e4f5ec", "#2f9e6e"]; if (s === "learning") return ["#e8effc", "#3b6fd8"]; return ["#f0f2f6", "#9aa3b2"]; };
+  let s = "";
+  blocks.forEach((bl, k) => {
+    const c = CHAP.get(bl.cid), p = PAL[(c?.i ?? k) % PAL.length];
+    const done = bl.mem.filter(id => state(id) === "learned").length;
+    s += `<rect x="${bl.x}" y="${bl.y}" width="${bl.w}" height="${bl.h}" rx="18" fill="${p.f}" fill-opacity=".5" stroke="${p.s}" stroke-opacity=".35"/>
+<text x="${bl.x + 14}" y="${bl.y + 21}" font-size="13.5" font-weight="700" fill="${p.t}">${esc(c ? `${c.i + 1}. ${c.title}` : "その他")}</text>
+<text x="${bl.x + bl.w - 14}" y="${bl.y + 21}" font-size="12" text-anchor="end" fill="${p.t}">${done}/${bl.mem.length}</text>`;
+  });
+  const sameCh = e => ITEMS.get(e.a).chapter === ITEMS.get(e.b).chapter;
+  // 章をまたぐ前提は、薄い線で（既定は隠す。ボタンで出す）
+  for (const e of edges) {
+    if (sameCh(e)) continue;
+    const p = L.xy.get(e.a), q = L.xy.get(e.b), bp = size.get(e.a), bq = size.get(e.b);
+    s += `<path class="xch" d="M${r1(p.x)},${r1(p.y + bp.h / 2)} C${r1(p.x)},${r1(p.y + bp.h / 2 + 70)} ${r1(q.x)},${r1(q.y - bq.h / 2 - 70)} ${r1(q.x)},${r1(q.y - bq.h / 2 - 2)}" fill="none" stroke="#7d8799" stroke-width="1.3" opacity=".5" marker-end="url(#ah)"/>`;
+  }
+  for (const e of edges) if (sameCh(e)) s += `<path d="${edgePath(L.xy.get(e.a), L.xy.get(e.b), size.get(e.a), size.get(e.b), "TB")}" fill="none" stroke="#7d8799" stroke-width="1.6" marker-end="url(#ah)"/>`;
+  for (const r of COURSE.relations || []) {
+    if (!ITEMS.has(r.from) || !ITEMS.has(r.to)) continue;
+    const p = L.xy.get(r.from), q = L.xy.get(r.to);
+    s += `<path class="rel" d="M${p.x},${p.y} Q${(p.x + q.x) / 2 + 40},${(p.y + q.y) / 2} ${q.x},${q.y}" fill="none" stroke="#7a5bd1" stroke-width="1.4" stroke-dasharray="5 4" opacity=".75"/>`;
+    if (r.label) { const mx = (p.x + q.x) / 2 + 20, my = (p.y + q.y) / 2, w = tw(r.label, 12) + 12; s += `<g class="rel"><rect x="${mx - w / 2}" y="${my - 10}" width="${w}" height="20" rx="10" fill="#fff" stroke="#d9cdf6"/>${tspans([r.label], mx, my - 9, 12, { fill: "#5537a8" })}</g>`; }
+  }
+  for (const id of ids) {
+    const p = L.xy.get(id), b = size.get(id), [f, st] = col(id), fr = learnable(id);
+    s += `<g class="node" data-id="${id}" style="cursor:pointer">${fr ? `<rect x="${p.x - b.w / 2 - 5}" y="${p.y - b.h / 2 - 5}" width="${b.w + 10}" height="${b.h + 10}" rx="15" fill="none" stroke="#3b6fd8" stroke-width="2.5" opacity=".55"><animate attributeName="opacity" values=".2;.7;.2" dur="2.4s" repeatCount="indefinite"/></rect>` : ""}
+<g filter="url(#sh)"><rect x="${p.x - b.w / 2}" y="${p.y - b.h / 2}" width="${b.w}" height="${b.h}" rx="12" fill="${planned(id) ? "#fafbfc" : f}" stroke="${st}" stroke-width="1.5"${planned(id) ? ' stroke-dasharray="5 4" opacity=".75"' : ""}/></g>
+<text x="${p.x - b.w / 2 + 10}" y="${p.y - b.h / 2 + 14}" font-size="10.5" fill="${st}" font-weight="700">${esc(id)}</text>${tspans(b.ls, p.x, p.y - b.h / 2 + 13, 14, { bold: true })}</g>`;
+  }
+  const svg = svgWrap(s, L.w, L.h, "", "");
+  $("#main").innerHTML = `<div class="row" style="justify-content:space-between;margin-bottom:10px"><div><h1>知識の地図</h1><div class="muted small">矢印＝前提、紫の点線＝意味のつながり。光っている項目が今学べる項目。項目を押すと前提や関係が出ます。</div></div>
+<div class="row"><button class="btn" id="xT">章をまたぐ前提を出す</button><button class="btn" id="relT">つながりの線を隠す</button>${nextItem() ? `<button class="btn primary" id="goNext">次を学ぶ：${esc(ITEMS.get(nextItem()).title)}</button>` : ""}</div></div>
+<div class="mapwrap" id="mw">${svg}<div class="maptools"><button class="btn" id="zin">＋</button><button class="btn" id="zout">－</button><button class="btn" id="zfit">全体</button></div><div class="side" id="side"></div></div>
+<div class="legend"><span><i style="background:#f0f2f6;border:1px solid #9aa3b2"></i>未学習</span><span><i style="background:#e8effc;border:1px solid #3b6fd8"></i>学習中</span><span><i style="background:#e4f5ec;border:1px solid #2f9e6e"></i>学習済み</span><span><i style="background:#fcefe1;border:1px solid #d9822b"></i>復習の期限</span><span><i style="border:2px solid #3b6fd8"></i>今学べる</span><span><i style="border:1.5px dashed #9aa3b2"></i>授業はまだ</span></div>`;
+  const svgEl = $("#mw svg"); svgEl.removeAttribute("width");
+  const vb = svgEl.viewBox.baseVal; const full = { x: vb.x, y: vb.y, w: vb.width, h: vb.height };
+  const set = (x, y, w, h) => svgEl.setAttribute("viewBox", `${x} ${y} ${w} ${h}`);
+  const zoom = k => { const v = svgEl.viewBox.baseVal; const nw = v.width * k, nh = v.height * k; set(v.x + (v.width - nw) / 2, v.y + (v.height - nh) / 2, nw, nh); };
+  $("#zin").onclick = () => zoom(0.8); $("#zout").onclick = () => zoom(1.25); $("#zfit").onclick = () => set(full.x, full.y, full.w, full.h);
+  let drag = null;
+  svgEl.addEventListener("pointerdown", e => { if (e.target.closest(".node")) return; drag = { x: e.clientX, y: e.clientY, v: { ...svgEl.viewBox.baseVal } }; svgEl.setPointerCapture(e.pointerId); });
+  svgEl.addEventListener("pointermove", e => { if (!drag) return; const k = drag.v.width / svgEl.clientWidth; set(drag.v.x - (e.clientX - drag.x) * k, drag.v.y - (e.clientY - drag.y) * k, drag.v.width, drag.v.height); });
+  svgEl.addEventListener("pointerup", () => drag = null);
+  svgEl.addEventListener("wheel", e => { e.preventDefault(); zoom(e.deltaY > 0 ? 1.1 : 0.9); }, { passive: false });
+  let relOn = true; $("#relT").onclick = () => { relOn = !relOn; svgEl.querySelectorAll(".rel").forEach(el => el.style.display = relOn ? "" : "none"); $("#relT").textContent = relOn ? "つながりの線を隠す" : "つながりの線を出す"; };
+  let xOn = ids.length <= 15; const setX = () => { svgEl.querySelectorAll(".xch").forEach(el => el.style.display = xOn ? "" : "none"); $("#xT").textContent = xOn ? "章をまたぐ前提を隠す" : "章をまたぐ前提を出す"; };
+  setX(); $("#xT").onclick = () => { xOn = !xOn; setX(); };
+  if ($("#goNext")) $("#goNext").onclick = () => go("learn", nextItem());
+  svgEl.querySelectorAll(".node").forEach(g => g.addEventListener("click", () => showSide(g.dataset.id)));
+}
+function showSide(id) {
+  const it = ITEMS.get(id), side = $("#side");
+  const req = (it.requires || []).map(r => `<span class="pill">${esc(ITEMS.get(r)?.title || r)}${state(r) === "learned" ? " ✓" : ""}</span>`).join("") || "<span class='muted small'>なし</span>";
+  const rel = (COURSE.relations || []).filter(r => r.from === id || r.to === id).map(r => `<div class="small">${esc(ITEMS.get(r.from)?.title)} <b>${esc(r.label || "")}</b> ${esc(ITEMS.get(r.to)?.title)}</div>`).join("");
+  side.innerHTML = `<div class="row" style="justify-content:space-between"><b>${esc(it.title)}</b><button class="btn ghost" id="sclose">×</button></div>
+<div class="small muted">${esc(CHAP.get(it.chapter)?.title || "")}${it.evidence ? ` <span class="pill ${it.evidence}">${evLabel(it.evidence)}</span>` : ""}</div>
+<p style="margin:8px 0">${esc(it.objective)}</p><div class="small"><b>前提：</b>${req}</div>${rel ? `<div style="margin-top:6px">${rel}</div>` : ""}
+${planned(id) ? `<p class="small muted">この項目の授業はまだ書かれていません。${(it.requires || []).every(r => state(r) === "learned") ? "前提はそろっています。AI に「progress.json を渡すので続きを」と頼むと書かれます。" : ""}</p>` : `<div class="row" style="margin-top:10px"><button class="btn primary" id="sgo">${state(id) === "learned" ? "授業を見直す" : learnable(id) ? "この項目を学ぶ" : "（前提が先）この項目を見る"}</button></div>`}`;
+  side.style.display = "block";
+  $("#sclose").onclick = () => side.style.display = "none";
+  if ($("#sgo")) $("#sgo").onclick = () => go("learn", id);
+}
+const evLabel = e => ({ empirical: "実証", theory: "理論", philosophy: "哲学", hypothesis: "仮説" }[e] || e);
+function nextItem() { return COURSE.items.map(i => i.id).find(id => state(id) === "learning") || COURSE.items.map(i => i.id).find(learnable); }
+
+// ---- 学ぶ ----
+let L = null; // 授業の進行状態
+const STAGES = ["予想", "本文", "説明する", "確かめる", "地図を作る", "まとめ"];
+function viewLearn() {
+  const id = current && ITEMS.has(current) ? current : nextItem();
+  if (!id) { $("#main").innerHTML = `<div class="card"><h2>すべての項目を学び終えました</h2><p>あとは復習で保ちましょう。</p><button class="btn primary" onclick="go('review')">復習へ</button></div>`; return; }
+  current = id;
+  const it = ITEMS.get(id);
+  if (planned(id)) { $("#main").innerHTML = `<div class="card"><h2>${esc(it.title)}</h2><p>${esc(it.objective)}</p><p class="muted">この項目の授業はまだ書かれていません。「データ」から progress.json を書き出して AI に渡すと、続きの授業が書かれます。</p><button class="btn" onclick="go('map')">地図へ</button></div>`; return; }
+  if (!L || L.id !== id) L = { id, stage: 0, pre: [], queue: shuffle((it.cards || []).map(c => c.id)), first: {}, done: new Set() };
+  if (state(id) === "new") { P.items[id] = { state: "learning", started: new Date().toISOString() }; save(); }
+  const lesson = it.lesson || {};
+  const head = `<div class="card"><div class="small muted">${esc(CHAP.get(it.chapter)?.title || "")} ・ ${esc(id)}${it.evidence ? ` <span class="pill ${it.evidence}">${evLabel(it.evidence)}</span>` : ""}</div>
+<h1>${esc(it.title)}</h1><div class="muted">目標：${esc(it.objective)}</div>
+<div class="stepper" style="margin-top:12px">${STAGES.map((s, i) => `<span class="${i === L.stage ? "on" : i < L.stage ? "done" : ""}">${i + 1}. ${s}</span>`).join("")}</div>${miniMap(it)}</div>`;
+  let body = "";
+  const stage = L.stage;
+  if (stage === 0) {
+    const pre = lesson.pretest || [];
+    if (!pre.length) { L.stage = 1; return viewLearn(); }
+    body = `<div class="card"><h2>まず予想する</h2><p class="muted small">まだ知らなくて大丈夫です。予想してから読むと、答えの部分がよく残ります（事前テスト効果）。答えは本文の後に出ます。</p>
+${pre.map((q, i) => `<p class="q">Q${i + 1}. ${esc(q.q)}</p><textarea data-pre="${i}" placeholder="予想を書く（1行でよい）">${esc(L.pre[i] || "")}</textarea>`).join("")}
+<div class="row" style="margin-top:14px"><button class="btn primary" id="nx">本文へ</button></div></div>`;
+  } else if (stage === 1) {
+    body = `<div class="card prose">${lesson.hook ? `<div class="callout note"><b class="t">なぜ学ぶか</b>${md(lesson.hook)}</div>` : ""}${(lesson.blocks || []).map(blockHtml).join("")}
+${(lesson.pretest || []).length ? `<h3>最初の予想の答え</h3>${lesson.pretest.map((q, i) => `<div class="ans"><b>Q${i + 1}. ${esc(q.q)}</b><div class="small muted">あなたの予想：${esc(L.pre[i] || "（未記入）")}</div>${md(q.a)}</div>`).join("")}` : ""}
+<div class="row" style="margin-top:14px"><button class="btn primary" id="nx">自分の言葉で説明する</button></div></div>`;
+  } else if (stage === 2) {
+    const ex = lesson.explain || [];
+    if (!ex.length) { L.stage = 3; return viewLearn(); }
+    const notes = P.notes[id]?.explain || [];
+    body = `<div class="card"><h2>自分の言葉で説明する</h2><p class="muted small">本文を見ずに書きます。「なぜ」をつなげて説明すると理解が深まります（自己説明）。</p>
+${ex.map((q, i) => `<p class="q">${esc(q)}</p><textarea data-ex="${i}">${esc(notes[i] || "")}</textarea>`).join("")}
+<div class="row" style="margin-top:14px"><button class="btn" id="back">本文に戻る</button><button class="btn primary" id="nx">確かめる</button></div></div>`;
+  } else if (stage === 3) {
+    const cid = L.queue[0];
+    if (!cid) { L.stage = 4; return viewLearn(); }
+    body = `<div class="card"><h2>確かめる</h2><p class="muted small">各問を1回正解するまで続けます（基準まで思い出す）。残り ${L.queue.length} 問。</p><div id="cardBox"></div></div>`;
+  } else if (stage === 4) {
+    const m = lesson.map;
+    if (!m || !(m.links || []).length) { L.stage = 5; return viewLearn(); }
+    body = `<div class="card"><h2>地図を作る</h2><p class="muted small">概念どうしのつながりを埋めます。地図は見るより作る方が身につきます。</p><div id="mapTask"></div></div>`;
+  } else {
+    body = `<div class="card"><h2>まとめ</h2>${md(lesson.summary || "")}<div class="row" style="margin-top:14px"><button class="btn primary" id="fin">学習済みにする</button></div><p class="small muted">各カードは、ここでの出来に応じて最初の復習日が決まります。</p></div>`;
+  }
+  $("#main").innerHTML = head + body;
+  bindLearn(it);
+}
+function miniMap(it) {
+  const pre = (it.requires || []).filter(r => ITEMS.has(r)), post = COURSE.items.filter(x => (x.requires || []).includes(it.id)).map(x => x.id);
+  if (!pre.length && !post.length) return "";
+  const t = [...pre.map(p => `${ITEMS.get(p).title} -> *${it.title}*`), ...post.map(p => `*${it.title}* -> ${ITEMS.get(p).title}`)].join("\n");
+  return `<details style="margin-top:10px"><summary class="small muted" style="cursor:pointer">この項目の位置（前提と、この後）</summary><div class="figure" style="margin-top:8px">${renderDiagram({ kind: "flow", direction: "LR", text: t })}</div></details>`;
+}
+function blockHtml(b) {
+  switch (b.type) {
+    case "text": return `<div class="block">${md(b.md)}</div>`;
+    case "diagram": return `<div class="block figure">${renderDiagram(b)}</div>`;
+    case "example": return `<div class="block example">${b.title ? `<b>例：${esc(b.title)}</b>` : "<b>例</b>"}${md(b.md)}</div>`;
+    case "nonexample": return `<div class="block nonexample">${b.title ? `<b>当てはまらない例：${esc(b.title)}</b>` : "<b>当てはまらない例</b>"}${md(b.md)}</div>`;
+    case "callout": return `<div class="block callout ${b.tone || "note"}"><b class="t">${{ key: "要点", warn: "よくある誤解", note: "補足", debate: "論争" }[b.tone || "note"]}</b>${md(b.md)}</div>`;
+    case "compare": return `<div class="block"><b>${esc(b.title || "比較")}</b><table class="cmp"><tr>${(b.columns || []).map(c => `<th>${esc(c)}</th>`).join("")}</tr>${(b.rows || []).map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table></div>`;
+    case "worked": return `<div class="block worked"><b>手本：${esc(b.title || "")}</b>${md(b.problem)}${(b.steps || []).map((s, i) => `<div class="step hidden" data-step="${i}"><div class="small muted">ステップ${i + 1}：次に何をするか考えてから開く <button class="btn ghost small" data-open="${i}">開く</button></div><div class="body">${md(s)}</div></div>`).join("")}${b.answer ? `<div class="step hidden" data-step="ans"><div class="small muted">答え <button class="btn ghost small" data-open="ans">開く</button></div><div class="body">${md(b.answer)}</div></div>` : ""}</div>`;
+    case "source": return `<div class="block src">${(b.ids || []).map(i => { const s = (COURSE.sources || []).find(x => x.id === i); return s ? `<div>${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.citation)}</a>` : esc(s.citation)} <span class="pill">${esc(accessLabel(s.access))}</span></div>` : ""; }).join("")}${md(b.md)}</div>`;
+    default: return "";
+  }
+}
+const accessLabel = a => ({ read_full: "本文を読んだ", read_partial: "一部を読んだ", abstract_only: "要旨のみ", secondary: "二次資料", toc_only: "目次のみ" }[a] || a || "");
+function bindLearn(it) {
+  const lesson = it.lesson || {};
+  document.querySelectorAll("[data-open]").forEach(b => b.onclick = () => b.closest(".step").classList.remove("hidden"));
+  if ($("#back")) $("#back").onclick = () => { L.stage = 1; viewLearn(); };
+  if (L.stage === 0) $("#nx").onclick = () => { document.querySelectorAll("[data-pre]").forEach(t => L.pre[+t.dataset.pre] = t.value); (P.notes[it.id] = P.notes[it.id] || {}).pretest = L.pre.slice(); save(); L.stage = 1; viewLearn(); window.scrollTo(0, 0); };
+  if (L.stage === 1) $("#nx").onclick = () => { L.stage = 2; viewLearn(); window.scrollTo(0, 0); };
+  if (L.stage === 2) $("#nx").onclick = () => { const ex = []; document.querySelectorAll("[data-ex]").forEach(t => ex[+t.dataset.ex] = t.value); (P.notes[it.id] = P.notes[it.id] || {}).explain = ex; save(); L.stage = 3; viewLearn(); };
+  if (L.stage === 3 && L.queue.length) showCard($("#cardBox"), CARDS.get(L.queue[0]), g => {
+    const cid = L.queue.shift();
+    if (!(cid in L.first)) L.first[cid] = g;
+    if (g === 1) L.queue.splice(Math.min(2, L.queue.length), 0, cid); // 間を空けてもう一度
+    viewLearn();
+  }, { learning: true });
+  if (L.stage === 4) mapTask($("#mapTask"), it, () => { L.stage = 5; viewLearn(); });
+  if (L.stage === 5) $("#fin").onclick = () => {
+    for (const c of it.cards || []) { const g = L.first[c.id] || 3; apply(c.id, g, "learn"); }
+    P.items[it.id] = { ...(P.items[it.id] || {}), state: "learned", learned: new Date().toISOString() }; save();
+    toast("学習済みにしました"); L = null; const nx = nextItem(); go(nx ? "map" : "review");
+  };
+}
+function showCard(box, c, done, opt = {}) {
+  const item = ITEMS.get(c.item);
+  const preview = g => { const n = nextState(P.cards[c.id], g, Date.now()); return g === 1 ? "10分" : fmtDays(ivl(n.S)); };
+  const grades = `<div class="grades">${[1, 2, 3, 4].map(g => `<button class="g${g}" data-g="${g}">${["もう一度", "難しい", "できた", "簡単"][g - 1]}${opt.learning ? "" : `<small>${preview(g)}後</small>`}</button>`).join("")}</div>`;
+  const ex = c.explain ? `<div class="small muted" style="margin-top:6px">${md(c.explain)}</div>` : "";
+  const tag = `<div class="small muted" style="margin-bottom:6px">${esc(item.title)}</div>`;
+  if (c.type === "mcq" || c.type === "discriminate") {
+    const order = shuffle(c.choices.map((_, i) => i));
+    box.innerHTML = tag + `<p class="q">${esc(c.q)}</p>${order.map(i => `<button class="choice" data-i="${i}">${esc(c.choices[i])}</button>`).join("")}<div id="after"></div>`;
+    box.querySelectorAll(".choice").forEach(b => b.onclick = () => {
+      const i = +b.dataset.i, ok = i === c.answer;
+      box.querySelectorAll(".choice").forEach(x => { x.disabled = true; if (+x.dataset.i === c.answer) x.classList.add("right"); });
+      if (!ok) b.classList.add("wrong");
+      $("#after", box).innerHTML = `<div class="ans">${ok ? "正解" : "不正解"}</div>${ex}${ok ? `<p class="small muted">迷わず答えられたなら「簡単」、考えてやっとなら「難しい」。</p>${grades}` : `<div class="row" style="margin-top:10px"><button class="btn primary" data-g="1">次へ</button></div>`}`;
+      box.querySelectorAll("[data-g]").forEach(x => x.onclick = () => done(+x.dataset.g));
+    });
+    return;
+  }
+  const q = c.type === "cloze" ? esc(c.text).replace(/\{\{(.+?)\}\}/g, "［　？　］") : esc(c.q);
+  const a = c.type === "cloze" ? esc(c.text).replace(/\{\{(.+?)\}\}/g, "<b style='color:#2f9e6e'>$1</b>") : md(c.a);
+  box.innerHTML = tag + `<p class="q">${q}</p><textarea id="mine" placeholder="答えを書く（頭の中で答えるだけでもよい）"></textarea><div class="row" style="margin-top:10px"><button class="btn primary" id="reveal">答えを見る</button></div><div id="after"></div>`;
+  $("#reveal", box).onclick = () => {
+    $("#reveal", box).style.display = "none";
+    $("#after", box).innerHTML = `<div class="ans">${a}</div>${ex}<p class="small muted">自分の答えと比べて評価します。</p>${grades}`;
+    box.querySelectorAll("[data-g]").forEach(x => x.onclick = () => done(+x.dataset.g));
+  };
+}
+function mapTask(box, it, done) {
+  const m = it.lesson.map, links = m.links.slice();
+  const n = Math.min(m.blanks ?? 1, links.length);
+  const hide = new Set(shuffle(links.map((_, i) => i)).slice(0, n));
+  const opts = shuffle([...new Set([...links.map(l => l.label), ...(COURSE.relations || []).map(r => r.label).filter(Boolean)])]).slice(0, Math.max(4, n + 3));
+  links.filter((_, i) => hide.has(i)).forEach(l => opts.includes(l.label) || opts.splice(0, 1, l.label));
+  const nm = id => ITEMS.get(id)?.title || id;
+  const text = links.map((l, i) => `${nm(l.from)} -> ${nm(l.to)} : ${hide.has(i) ? "？" : l.label}`).join("\n");
+  box.innerHTML = `<div class="figure">${renderDiagram({ kind: "flow", direction: "LR", text })}</div>
+${links.map((l, i) => hide.has(i) ? `<p class="blank">${esc(nm(l.from))} は ${esc(nm(l.to))} と <select data-i="${i}"><option value="">選ぶ</option>${shuffle(opts.slice()).map(o => `<option>${esc(o)}</option>`).join("")}</select></p>` : "").join("")}
+<div class="row"><button class="btn primary" id="chk">答え合わせ</button></div><div id="mres"></div>`;
+  $("#chk", box).onclick = () => {
+    let ok = 0; box.querySelectorAll("select").forEach(s => { const r = s.value === links[+s.dataset.i].label; ok += r; s.style.borderColor = r ? "#2f9e6e" : "#d1495b"; });
+    $("#mres", box).innerHTML = `<div class="ans">${ok}/${n} 正解。${links.filter((_, i) => hide.has(i)).map(l => `${esc(nm(l.from))} → ${esc(nm(l.to))}：<b>${esc(l.label)}</b>`).join("、")}</div><button class="btn primary" id="mnx">まとめへ</button>`;
+    $("#mnx", box).onclick = done;
+  };
+}
+
+// ---- 復習 ----
+let RQ = null, RQn = 0, RQdone = 0;
+function viewReview() {
+  if (!RQ || !RQ.length) { RQ = dueCards(); RQn = RQ.length; RQdone = 0; }
+  const learned = COURSE.items.filter(i => state(i.id) === "learned").length;
+  if (!RQ.length) {
+    const next = Object.values(P.cards).map(c => Date.parse(c.due)).filter(t => t > Date.now()).sort((a, b) => a - b)[0];
+    $("#main").innerHTML = `<div class="card"><h2>今日の復習は終わりです</h2><p class="muted">${learned ? `次の復習：${next ? new Date(next).toLocaleString("ja-JP", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "未定"}` : "まだ学んだ項目がありません。"}</p>${nextItem() ? `<button class="btn primary" id="gl">新しい項目を学ぶ：${esc(ITEMS.get(nextItem()).title)}</button>` : ""}</div>`;
+    if ($("#gl")) $("#gl").onclick = () => go("learn", nextItem());
+    return;
+  }
+  $("#main").innerHTML = `<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">復習</h2><span class="muted small">残り ${RQ.length} 枚（項目を混ぜて出しています）</span></div><div class="progress" style="margin:10px 0 16px"><i style="width:${RQn ? Math.min(100, RQdone / RQn * 100) : 0}%"></i></div><div id="cardBox"></div></div>`;
+  const cid = RQ[0], st = P.cards[cid];
+  showCard($("#cardBox"), CARDS.get(cid), g => { apply(cid, g, "review"); RQ.shift(); if (g !== 1) RQdone++; if (g === 1) RQ.splice(Math.min(3, RQ.length), 0, cid); render(); });
+  const r = st ? R(Math.max(0, (Date.now() - Date.parse(st.last)) / DAY), st.S) : 0;
+  $("#cardBox").insertAdjacentHTML("beforeend", `<div class="small muted" style="margin-top:10px">今思い出せる見込み：${Math.round(r * 100)}%</div>`);
+}
+
+// ---- 進み具合 ----
+function viewStats() {
+  const its = COURSE.items, learned = its.filter(i => state(i.id) === "learned").length;
+  const now = Date.now(), days = Array(14).fill(0);
+  for (const [id, c] of Object.entries(P.cards)) {
+    if (!CARDS.has(id) || state(CARDS.get(id).item) !== "learned") continue;
+    const d = Math.max(0, Math.floor((Date.parse(c.due) - now) / DAY));
+    if (d < 14) days[d]++;
+  }
+  const lapses = its.map(i => ({ i, n: (i.cards || []).reduce((a, c) => a + (P.cards[c.id]?.lapses || 0), 0) })).filter(x => x.n > 0).sort((a, b) => b.n - a.n).slice(0, 6);
+  const today = P.log.filter(l => l.t.slice(0, 10) === new Date().toISOString().slice(0, 10)).length;
+  const chap = [...CHAP.values()].map(c => { const m = its.filter(i => i.chapter === c.id); const k = m.filter(i => state(i.id) === "learned").length; return `<div style="margin:8px 0"><div class="row" style="justify-content:space-between"><span>${esc(c.title)}</span><span class="small muted">${k}/${m.length}</span></div><div class="progress"><i style="width:${m.length ? k / m.length * 100 : 0}%"></i></div></div>`; }).join("");
+  $("#main").innerHTML = `<div class="grid2" style="margin-bottom:18px"><div class="stat"><span class="muted small">学習済みの項目</span><b>${learned} / ${its.length}</b></div><div class="stat"><span class="muted small">今日の回答</span><b>${today}</b></div><div class="stat"><span class="muted small">今の復習</span><b>${dueCards().length}</b></div><div class="stat"><span class="muted small">今学べる項目</span><b>${its.filter(i => learnable(i.id)).length}</b></div></div>
+<div class="card"><h2>章ごと</h2>${chap}</div>
+<div class="card"><h2>これから14日の復習数</h2><div class="figure">${renderDiagram({ kind: "bars", text: days.map((n, d) => `${d === 0 ? "今日" : d + "日後"}: ${n} 枚`).join("\n") })}</div></div>
+<div class="card"><h2>つまずいている項目</h2>${lapses.length ? `<div class="list">${lapses.map(x => `<a data-id="${x.i.id}">${esc(x.i.title)} <span class="small muted">忘れた回数 ${x.n}</span></a>`).join("")}</div>` : "<p class='muted'>まだありません。</p>"}</div>`;
+  document.querySelectorAll(".list a").forEach(a => a.onclick = () => go("learn", a.dataset.id));
+}
+
+// ---- データ ----
+function viewData() {
+  $("#main").innerHTML = `<div class="card"><h2>学習の記録</h2><p class="muted">${cloud.on ? "記録はこのページのデータベースに保存されています。別の端末でも続きから学べ、AI も直接読めます（AI には「学習ページの記録を読んで続きを」と頼めば足ります）。" : `記録はこのブラウザに保存されています${memoryOnly ? "（この表示環境では保存できないため、閉じると消えます。書き出してください）" : ""}。AI に続きを頼むときは、下の記録（progress.json）を渡してください。`}</p>
+<div class="row"><button class="btn primary" id="ex">progress.json を保存</button><button class="btn" id="cp">文字としてコピー</button><label class="btn">読み込む<input type="file" id="im" accept=".json,application/json" hidden></label><button class="btn" id="rs">記録を消す</button></div>
+<div id="rsBox"></div><details style="margin-top:12px"><summary class="small muted" style="cursor:pointer">記録の中身を表示する（選んでコピーできます）</summary><textarea id="raw" readonly style="min-height:180px;font-size:12px"></textarea></details></div>
+<div class="card"><h2>出典</h2>${(COURSE.sources || []).map(s => `<p class="small">${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.citation)}</a>` : esc(s.citation)} <span class="pill">${esc(accessLabel(s.access))}</span>${s.note ? `<br><span class="muted">${esc(s.note)}</span>` : ""}</p>`).join("") || "<p class='muted'>なし</p>"}</div>`;
+  const out = () => JSON.stringify({ ...P, course: COURSE.id, course_version: COURSE.version, exported: new Date().toISOString() }, null, 1);
+  $("#raw").value = out();
+  $("#ex").onclick = async () => {
+    try {
+      const dl = window.claude && claude.use ? await claude.use("downloads") : null;
+      if (dl) { await dl.save({ filename: "progress.json", data: out() }); return; }
+    } catch (e) { toast("保存できませんでした。コピーを使ってください"); return; }
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([out()], { type: "application/json" })); a.download = "progress.json"; a.click();
+  };
+  $("#cp").onclick = () => navigator.clipboard.writeText(out()).then(() => toast("コピーしました"), () => toast("コピーできませんでした"));
+  $("#im").onchange = e => { const f = e.target.files[0]; if (!f) return; f.text().then(t => { const p = JSON.parse(t); if (p.course !== COURSE.id) return toast("別の講座の記録です"); P = p; save(); toast("読み込みました"); render(); }).catch(() => toast("読み込めませんでした")); };
+  $("#rs").onclick = () => {
+    $("#rsBox").innerHTML = `<div class="callout warn" style="margin-top:10px">記録をすべて消します。元に戻せません。<div class="row" style="margin-top:8px"><button class="btn" id="rsNo">やめる</button><button class="btn primary" id="rsYes" style="background:#d1495b;border-color:#d1495b">消す</button></div></div>`;
+    $("#rsNo").onclick = () => $("#rsBox").innerHTML = "";
+    $("#rsYes").onclick = () => { P = emptyProgress(); save(); render(); };
+  };
+}
+
+load();
+render();
+cloud.init();
+</script>
+</body>
+</html>

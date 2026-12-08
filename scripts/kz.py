@@ -113,7 +113,10 @@ def validate(course: dict, progress: dict | None = None) -> tuple[list[str], lis
     cids: set[str] = set()
     for it in items:
         iid = it.get("id")
-        for k in ("title", "chapter", "objective", "lesson", "cards"):
+        planned = it.get("status") == "planned"
+        if it.get("status") not in (None, "ready", "planned"):
+            E(f"{iid}: status は ready か planned")
+        for k in ("title", "chapter", "objective") + (() if planned else ("lesson", "cards")):
             if not it.get(k):
                 E(f"{iid}: {k} が無い")
         if it.get("chapter") and chapters and it["chapter"] not in chapters:
@@ -134,6 +137,8 @@ def validate(course: dict, progress: dict | None = None) -> tuple[list[str], lis
         for s in it.get("sources", []) or []:
             if s not in sources:
                 E(f"{iid}: 出典 {s} が sources に無い")
+        if planned and not it.get("lesson"):
+            continue
         les = it.get("lesson") or {}
         blocks = les.get("blocks") or []
         if not blocks:
@@ -265,6 +270,7 @@ def plan(course: dict, progress: dict | None, now: datetime | None = None) -> di
         t = (now - parse_time(c["last"])).total_seconds() / 86400
         retr[cid] = retrievability(max(0, t), c["S"])
     frontier = [it["id"] for it in items if state(it["id"]) != "learned" and all(state(r) == "learned" for r in it.get("requires", []) or [])]
+    to_write = [i for i in frontier if next(x for x in items if x["id"] == i).get("status") == "planned"]
     lapses = {}
     for cid, c in st_cards.items():
         if cid in owner and c.get("lapses"):
@@ -287,6 +293,7 @@ def plan(course: dict, progress: dict | None, now: datetime | None = None) -> di
         "total": len(items),
         "due_now": len(due),
         "frontier": frontier,
+        "to_write": to_write,
         "in_progress": [i for i in st_items if state(i) == "learning"],
         "struggling": struggling,
         "check_prerequisites": suspects,
@@ -300,7 +307,8 @@ def build(course: dict, progress: dict | None) -> str:
     html = TEMPLATE.read_text(encoding="utf-8")
     safe = lambda o: json.dumps(o, ensure_ascii=False).replace("</", "<\\/")  # noqa: E731
     title = course.get("title", "講座").replace("&", "&amp;").replace("<", "&lt;")
-    return html.replace("__TITLE__", title, 1).replace("__COURSE__", safe(course), 1).replace("__PROGRESS__", safe(progress) if progress else "null", 1)
+    search = f"「{course.get('title', '')}」を学ぶための対話型の学習ページ。知識の地図、図解入りの授業、確認テスト、間隔反復の復習、進み具合を一つにまとめた独学用の教材。".replace('"', "&quot;").replace("<", "&lt;")
+    return html.replace("__TITLE__", title, 1).replace("__SEARCH__", search, 1).replace("__COURSE__", safe(course), 1).replace("__PROGRESS__", safe(progress) if progress else "null", 1)
 
 
 # ---------- 教科書 ----------
@@ -323,6 +331,9 @@ def book(course: dict) -> str:
         if ch.get("summary"):
             out += [ch["summary"], ""]
         for it in by_ch.get(ch.get("id"), []):
+            if it.get("status") == "planned":
+                out += [f"### {it['id']} {it['title']}", "", f"*到達目標：{it['objective']}*（授業は未執筆）", ""]
+                continue
             les = it.get("lesson", {})
             out += [f"### {it['id']} {it['title']}", "", f"*到達目標：{it['objective']}*" + (f"（{ev.get(it.get('evidence'), '')}）" if it.get("evidence") else ""), ""]
             if it.get("requires"):

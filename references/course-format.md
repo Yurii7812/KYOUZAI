@@ -35,8 +35,9 @@
 | `requires` | | 確定した前提（AND）の項目ID。これだけが学習順・復習の波及に使われる |
 | `evidence` | | 主張の確かさ：`empirical`（実証）`theory`（理論）`philosophy`（哲学的議論）`hypothesis`（仮説・本講座の推測） |
 | `sources` | | `sources[].id` の配列 |
-| `lesson` | ○ | 下記 |
-| `cards` | ○ | 復習カード。1項目に2〜6枚 |
+| `status` | | `ready`（既定）か `planned`。`planned` は地図に載るが授業がまだ無い項目で、`lesson` と `cards` を省ける |
+| `lesson` | ○ | 下記（`planned` なら不要） |
+| `cards` | ○ | 復習カード。1項目に2〜6枚（`planned` なら不要） |
 
 ### lesson（1項目の授業）
 学習ページは次の順で出す。順番は学習科学の根拠に基づく（references/learning-science.md）。
@@ -111,4 +112,4 @@
 - `credit`：上位の項目を復習したときに受け取った暗黙の復習量（references/learning-science.md の階層的な間隔反復）。
 - `log` は追記のみ。エージェントは書き換えない。
 
-`python <skill>/scripts/kz.py next course.json --progress progress.json` で、今日の復習数・学べる項目（前提をすべて学んだ未学習項目）・つまずいている項目を出す。
+`python <skill>/scripts/kz.py next course.json --progress progress.json` で、今日の復習数・学べる項目（前提をすべて学んだ未学習項目）・授業を書くべき項目（`to_write`：学べるのに `planned` の項目）・つまずいている項目を出す。

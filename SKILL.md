@@ -51,14 +51,18 @@ python <skill>/scripts/kz.py book     learning/<講座>/course.json -o learning/
 
 ### 5. 渡す
 - 学習ページは1枚で完結したHTML。公開できる環境（アーティファクトなど）なら公開し、できなければファイルとして渡す。
+- claude.ai のアーティファクトとして公開したら、ページに次の能力を宣言する。記録が端末をまたいで残り、エージェントが直接読めるようになる（宣言が無くてもページはブラウザ保存で動く）：
+  `{"db": {"rules": [{"path": "progress", "read": "admin", "write": "admin"}, {"path": "progress/{self}", "read": "interact", "write": "interact"}]}, "user": {}, "downloads": true}`
+  記録は `progress/<利用者ID>` の文書に入る。読むときは、そのアーティファクトのデータベースを一覧して取り出し、`progress.json` として保存してから `kz.py next` に渡す。
 - 教科書は、文書を作れる環境なら `book.md` を土台に文書にする。` ```diagram ` の所は図にして置く（BURESUTO があれば `add_diagram` に同じ書き方で渡せる）。
-- 学習者には「学習ページで学ぶ → 『データ』から progress.json を書き出して渡す → 続きを作る」という流れを1〜2文で伝える。
+- 学習者には、学習ページで学び、続きは「学習ページの記録を読んで続きを」と頼めばよい（データベースが無い環境では『データ』から progress.json を渡す）ことを1〜2文で伝える。
+- 改訂したら同じページに再公開する（新しいページを作らない）。`id` とカードIDが同じなら、記録はそのまま続く。
 
-### 6. 続ける（progress.json を受け取ったら）
+### 6. 続ける（progress.json を受け取ったら、または公開したページのデータベースから読んだら）
 ```
 python <skill>/scripts/kz.py next learning/<講座>/course.json --progress progress.json
 ```
-- `frontier`（今学べる項目）の授業がまだ薄ければ書き足す。全項目を最初から書かず、学習の進みに合わせて先へ書き足してよい。
+- `to_write`（今学べるのに授業がまだ無い項目）の授業を書き、`status` を外す。全項目を最初から書かず、地図だけ先に全部作り、授業は学習の進みに合わせて書き足してよい（`status: "planned"`）。
 - `struggling`（つまずき）は、授業を書き直すか、`check_prerequisites` に出た前提の項目を見直す。足りない前提があれば項目を足す（知識空間理論の考え方）。
 - 学習者の自己説明（`notes`）を読み、誤解があれば次の授業の `callout warn` で扱う。
 - `progress.json` は書き換えない。カードIDと項目IDは変えない（復習記録が切れる）。意味を変えるときは新しいIDを作り、`revisions.md` に書く。
